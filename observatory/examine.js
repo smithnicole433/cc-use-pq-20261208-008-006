@@ -7,30 +7,36 @@ import {startChromium,examinePage} from './browser.js';
 import {gateBuild,validateLimits,compareBuilds} from './gate.js';
 import {writeReport} from './report.js';
 
-export async function examine({scenarios,budgets,layouts=['eager','lazy'],output}) {
+export async function examine({scenarios,budgets,layouts=['eager','lazy'],prepares=[true],output}) {
   const specs=scenarioList(scenarios);
   budgets=validateLimits(budgets);
   if(!Array.isArray(layouts)||!layouts.length||layouts.length>2||
       new Set(layouts).size!==layouts.length||layouts.some(item=>!['eager','lazy'].includes(item))) {
     throw new Error('构建模式列表无效');
   }
+  if(!Array.isArray(prepares)||!prepares.length||prepares.length>2||
+      new Set(prepares).size!==prepares.length||prepares.some(item=>typeof item!=='boolean')) {
+    throw new Error('准备策略列表无效');
+  }
   const scratch=await fs.mkdtemp(path.join(os.tmpdir(),'guide-exam-'));
   let browser;
   try {
     const runs=[];
     for(const layout of layouts) {
-      const directory=path.join(scratch,layout);
-      runs.push({directory,manifest:await compileGuide(directory,layout),samples:[]});
+      for(const prepare of prepares) {
+        const directory=path.join(scratch,layout+(prepare?'-prepare':'-direct'));
+        runs.push({directory,layout,prepare,manifest:await compileGuide(directory,layout),samples:[]});
+      }
     }
     browser=await startChromium();
     for(const spec of specs) {
       for(let number=1;number<=spec.samples;number++) {
         for(const run of runs) {
-          run.samples.push(await examinePage(browser,run.directory,spec,number));
+          run.samples.push(await examinePage(browser,run,spec,number));
         }
       }
     }
-    const results=runs.map(run=>gateBuild(run.manifest,specs,run.samples,budgets));
+    const results=runs.map(run=>gateBuild(run.manifest,specs,run.samples,budgets,run.prepare));
     const report={
       schema:1,createdAt:new Date().toISOString(),results,
       evidence:runs.map(run=>({manifest:run.manifest,samples:run.samples})),

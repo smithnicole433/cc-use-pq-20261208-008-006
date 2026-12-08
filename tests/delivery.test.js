@@ -142,6 +142,16 @@ test('scenario validation specifies real browser bounds with ordered features',(
   assert.equal(spec.cpu,1);
   assert.deepEqual(spec.actions,['slots']);
   assert.equal(spec.people,1);
+  assert.equal(spec.readMs,0);
+  assert.equal(spec.hover,null);
+  assert.equal(spec.interrupt,null);
+  assert.equal(spec.prepareDelayMs,null);
+  const dwell=scenario({name:'dwell',service:'care',actions:['route'],readMs:1500,hover:'slots',prepareDelayMs:300});
+  assert.equal(dwell.readMs,1500);
+  assert.equal(dwell.hover,'slots');
+  assert.equal(dwell.prepareDelayMs,300);
+  const interrupt=scenario({name:'interrupt',service:'care',actions:['slots'],interrupt:'route'});
+  assert.equal(interrupt.interrupt,'route');
   assert.throws(()=>scenario({...spec,service:'missing'}),/轨迹/);
   assert.throws(()=>scenario({...spec,actions:['slots','route']}),/先规划/);
   assert.throws(()=>scenario({...spec,actions:['route','route']}),/轨迹/);
@@ -151,6 +161,11 @@ test('scenario validation specifies real browser bounds with ordered features',(
   assert.throws(()=>scenario({...spec,textScale:2}),/工况/);
   assert.throws(()=>scenario({...spec,people:0}),/工况/);
   assert.throws(()=>scenario({...spec,closedEdges:['edge-8','edge-8']}),/关闭通道/);
+  assert.throws(()=>scenario({...spec,readMs:20000}),/readMs/);
+  assert.throws(()=>scenario({...spec,hover:'other'}),/意图/);
+  assert.throws(()=>scenario({...spec,interrupt:'other'}),/意图/);
+  assert.throws(()=>scenario({...spec,interrupt:'route',readMs:100}),/改选/);
+  assert.throws(()=>scenario({...spec,prepareDelayMs:9000}),/prepareDelayMs/);
   assert.throws(()=>scenarioList([spec,spec]),/重复/);
   assert.throws(()=>scenarioList([]),/数量/);
 });

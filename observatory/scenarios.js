@@ -30,6 +30,13 @@ export function scenario(raw) {
   const closedEdges=raw.closedEdges??[];
   if(!Array.isArray(closedEdges)||new Set(closedEdges).size!==closedEdges.length) throw new Error('无效关闭通道');
   createCommunity({closedEdges});
+  const hover=raw.hover??null;
+  const interrupt=raw.interrupt??null;
+  for(const [field,value] of [['hover',hover],['interrupt',interrupt]]) {
+    if(value!==null&&!['route','slots'].includes(value)) throw new Error('无效意图 '+field);
+  }
+  const readMs=bounded(raw.readMs??0,0,10000,'readMs');
+  if(interrupt&&readMs>0) throw new Error('改选工况不能同时停留阅读');
   return {
     name:raw.name,service,actions:[...actions],day,minutes,mode,from,category,closedEdges:[...closedEdges],
     extra:bounded(raw.extra??0,0,500, 'extra'),
@@ -44,6 +51,10 @@ export function scenario(raw) {
     width:bounded(raw.width??1100,320,1920,'width'),
     height:bounded(raw.height??800,400,1440,'height'),
     textScale:bounded(raw.textScale??1,1,1.6,'textScale',false),
+    readMs,
+    hover,
+    interrupt,
+    prepareDelayMs:raw.prepareDelayMs==null?null:bounded(raw.prepareDelayMs,0,5000,'prepareDelayMs'),
   };
 }
 

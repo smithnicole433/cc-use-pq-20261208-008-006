@@ -1,0 +1,36 @@
+{
+  "budgets": {
+    "extraTransfer": 8000
+  },
+  "prepares": [false, true],
+  "scenarios": [
+    {
+      "name": "read-then-route",
+      "service": "care",
+      "actions": ["route"],
+      "readMs": 1800,
+      "prepareDelayMs": 300,
+      "graphDelay": 200
+    },
+    {
+      "name": "switch-to-slots",
+      "service": "care",
+      "actions": ["slots"],
+      "interrupt": "route",
+      "prepareDelayMs": 300,
+      "graphDelay": 600,
+      "windowsDelay": 120
+    },
+    {
+      "name": "weak-read-then-route",
+      "service": "care",
+      "actions": ["route"],
+      "readMs": 1500,
+      "prepareDelayMs": 300,
+      "latency": 150,
+      "throughput": 800,
+      "cpu": 2,
+      "graphDelay": 150
+    }
+  ]
+}

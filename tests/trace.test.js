@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {timeSegments,phaseAt,layoutWindows,resourceRecords,groupResources,taskMetrics} from '../observatory/trace.js';
+import {timeSegments,phaseAt,layoutWindows,resourceRecords,groupResources,taskMetrics,
+  classifyPreparation,featureOfResource} from '../observatory/trace.js';
 import {quantile,validateLimits,checkFeatureBoundary,evaluateScenario,compareBuilds} from '../observatory/gate.js';
 
 const marks=[
@@ -52,6 +53,76 @@ test('time segments use verified action boundaries, assign requests by start',()
   assert.throws(()=>timeSegments(marks.slice(0,-1),['route','slots']),/缺少标记/);
   assert.throws(()=>timeSegments(marks,['slots','route']),/顺序/);
   assert.throws(()=>timeSegments([{name:'guide-ready',time:-1}],[]),/无效测量/);
+});
+
+test('preparation classification separates prepared, demand and unused resources',()=>{
+  const prepMarks=[
+    {name:'guide-ready',time:50},
+    {name:'search-begin',time:55},{name:'search-end',time:58},
+    {name:'route-load-begin',time:200},{name:'route-load-end',time:260},
+  ];
+  const events=[
+    {type:'prepare-begin',feature:'route',t:60},
+    {type:'prepare-end',feature:'route',t:150},
+    {type:'prepare-begin',feature:'slots',t:160},
+    {type:'prepare-cancel',feature:'slots',t:170},
+  ];
+  const res=(name,start,transferred=100)=>({
+    name,start,transferred,
+    type:name.endsWith('.js')?'script':name.startsWith('data/')?'data':'other',
+  });
+  const base=[
+    res('code/shell.js',5),res('data/services',10,300),
+    res('code/route.js',70),res('data/graph',80,200),res('code/slots.js',165,120),
+  ];
+  const result=classifyPreparation(base,events,prepMarks,manifest);
+  const byName=new Map(result.perResource.map(item=>[item.name,item]));
+  assert.deepEqual(byName.get('code/shell.js'),{name:'code/shell.js',feature:null,trigger:'initial',used:null});
+  assert.deepEqual(byName.get('code/route.js'),{name:'code/route.js',feature:'route',trigger:'prepare',used:true});
+  assert.deepEqual(byName.get('data/graph'),{name:'data/graph',feature:'route',trigger:'prepare',used:true});
+  assert.deepEqual(byName.get('code/slots.js'),{name:'code/slots.js',feature:'slots',trigger:'prepare',used:false});
+  assert.deepEqual(result.wasted,['code/slots.js']);
+  assert.equal(result.extraTransfer,120);
+  assert.equal(result.preparedBytes,420);
+  assert.equal(result.demandBytes,0);
+  assert.equal(result.windows.route[0].cancelled,false);
+  assert.equal(result.windows.slots[0].cancelled,true);
+  const reused=classifyPreparation(
+    [...base,res('data/windows/care',310,150)],events,
+    [...prepMarks,{name:'slots-load-begin',time:300},{name:'slots-load-end',time:360}],manifest);
+  const reusedByName=new Map(reused.perResource.map(item=>[item.name,item]));
+  assert.equal(reusedByName.get('code/slots.js').used,true,'稍后被打开功能的准备结果属于合理复用');
+  assert.equal(reusedByName.get('data/windows/care').trigger,'demand');
+  assert.equal(reused.extraTransfer,0);
+  assert.equal(reused.demandBytes,150);
+});
+
+test('preparation classification rejects early, malformed or unclassifiable evidence',()=>{
+  const marks=[{name:'guide-ready',time:50}];
+  const res=(name,start)=>({name,start,transferred:10,type:name.endsWith('.js')?'script':'data'});
+  assert.equal(featureOfResource(manifest,'code/route.js','script'),'route');
+  assert.equal(featureOfResource(manifest,'code/shared.js','script'),null);
+  assert.equal(featureOfResource(manifest,'data/graph','data'),'route');
+  assert.equal(featureOfResource(manifest,'data/windows/care','data'),'slots');
+  assert.equal(featureOfResource(manifest,'data/services','data'),null);
+  assert.throws(()=>classifyPreparation([],[
+    {type:'prepare-begin',feature:'route',t:40},
+    {type:'prepare-end',feature:'route',t:45},
+  ],marks,manifest),/早于首页就绪/);
+  assert.throws(()=>classifyPreparation([],[{type:'prepare-end',feature:'route',t:60}],marks,manifest),/顺序/);
+  assert.throws(()=>classifyPreparation([],[
+    {type:'prepare-begin',feature:'route',t:60},
+    {type:'prepare-begin',feature:'route',t:70},
+  ],marks,manifest),/重复准备/);
+  assert.throws(()=>classifyPreparation([],[{type:'hover',feature:'route',t:60}],marks,manifest),/无效准备事件/);
+  assert.throws(()=>classifyPreparation([],[{type:'prepare-begin',feature:'other',t:60}],marks,manifest),/无效准备事件/);
+  const open=classifyPreparation([res('code/route.js',70)],[
+    {type:'prepare-begin',feature:'route',t:60},
+  ],marks,manifest);
+  assert.equal(open.windows.route[0].end,null,'页面提前结束时准备窗口保持开放');
+  assert.equal(open.perResource[0].trigger,'prepare');
+  const unexpected=classifyPreparation([res('code/slots.js',59)],[],marks,manifest);
+  assert.equal(unexpected.perResource[0].trigger,'unexpected');
 });
 
 test('layout shift session window ignores recent inputs and resets at time gap or window length',()=>{

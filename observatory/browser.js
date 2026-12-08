@@ -101,7 +101,7 @@ async function timetableInteraction(page,spec,community,service,route) {
   return {rows,selected:expected?.id??null};
 }
 
-async function configure(context,page,spec) {
+async function configure(context,page,spec,run) {
   const session=await context.newCDPSession(page);
   await session.send('Network.enable');
   await session.send('Network.setCacheDisabled',{cacheDisabled:true});
@@ -111,6 +111,9 @@ async function configure(context,page,spec) {
   });
   await session.send('Emulation.setCPUThrottlingRate',{rate:spec.cpu});
   await page.addInitScript(observationInit);
+  const prepare={enabled:run.prepare};
+  if(spec.prepareDelayMs!==null) prepare.delayMs=spec.prepareDelayMs;
+  await page.addInitScript(settings=>{window.GUIDE_PREPARE=settings;},prepare);
   await page.addInitScript(scale=>{
     const apply=()=>{
       document.documentElement.style.fontSize=(16*scale)+'px';
@@ -135,8 +138,25 @@ async function geometry(page) {
   });
 }
 
-export async function examinePage(browser,directory,spec,sample) {
-  const server=await openGuide(directory,spec);
+// 选中服务后的停留行为：阅读一段时间（可伴随悬注意图），
+// 或在指定功能开始准备时立即改选其他功能。
+async function dwell(page,spec,run) {
+  if(spec.interrupt) {
+    if(run.prepare) {
+      await page.waitForFunction(feature=>
+        window.guidePrepare?.events?.some(item=>item.type==='prepare-begin'&&item.feature===feature),
+        spec.interrupt,{timeout:10000});
+    } else {
+      await page.waitForTimeout((spec.prepareDelayMs??1200)+250);
+    }
+    return;
+  }
+  if(spec.hover) await page.locator('#'+spec.hover+'-view').hover();
+  if(spec.readMs) await page.waitForTimeout(spec.readMs);
+}
+
+export async function examinePage(browser,run,spec,sample) {
+  const server=await openGuide(run.directory,spec);
   let context;
   try {
     context=await browser.newContext({viewport:{width:spec.width,height:spec.height},serviceWorkers:'block'});
@@ -145,8 +165,12 @@ export async function examinePage(browser,directory,spec,sample) {
     page.setDefaultTimeout(15000);
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
-    page.on('requestfailed',request=>errors.push(request.url()+' '+request.failure()?.errorText));
-    await configure(context,page,spec);
+    page.on('requestfailed',request=>{
+      const path=new URL(request.url()).pathname;
+      const cancelled=request.failure()?.errorText==='net::ERR_ABORTED'&&path.startsWith('/data/');
+      if(!cancelled) errors.push(request.url()+' '+request.failure()?.errorText);
+    });
+    await configure(context,page,spec,run);
     const response=await page.goto(server.url,{waitUntil:'domcontentloaded'});
     equal(response.status(),200,'首页状态');
     equal(await response.headerValue('x-guide-identity'),server.manifest.identity,'页面版本');
@@ -157,6 +181,7 @@ export async function examinePage(browser,directory,spec,sample) {
     equal(initial.total,server.community.services.length,'首页数量');
     const firstGeometry=await geometry(page);
     const search=await runSearch(page,spec,server.community);
+    await dwell(page,spec,run);
     const service=server.community.services.find(item=>item.id===spec.service);
     let route;
     let slots;
@@ -170,7 +195,7 @@ export async function examinePage(browser,directory,spec,sample) {
     const raw=await page.evaluate(readObservation);
     if(errors.length) throw new Error('浏览器运行错误 '+errors.join(' / '));
     return {
-      schema:1,identity:server.manifest.identity,layout:server.manifest.layout,
+      schema:1,identity:server.manifest.identity,layout:server.manifest.layout,prepare:run.prepare,
       name:spec.name,sample,browser:browser.version(),origin:server.url,
       trace:calculateTrace(raw,server.url,server.manifest,spec.actions),observed:{initial,search,route:route??null,slots:slots??null},
       views,

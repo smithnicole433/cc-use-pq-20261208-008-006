@@ -1,5 +1,9 @@
 import {categories,listServices,isOpen,parseClock,timeLabel} from '../domain/community.js';
 import {make,field,button,select,getJson,alertText,marker} from './dom.js';
+import {createPreparation} from './prepare.js';
+
+const preparation=createPreparation(window.GUIDE_PREPARE??{});
+window.guidePrepare={events:preparation.events};
 
 const list=document.getElementById('facility-list');
 const panel=document.getElementById('feature-panel');
@@ -62,6 +66,7 @@ function closeFeature() {
   state.feature=null;
   state.service=null;
   state.route=null;
+  preparation.featureClosed();
   panel.hidden=true;
   panel.replaceChildren();
   controls.replaceChildren();
@@ -75,6 +80,8 @@ function selectService(id) {
   state.feature=null;
   state.service=service;
   state.route=null;
+  preparation.featureClosed();
+  preparation.serviceSelected(service);
   title.textContent=service.title;
   panel.hidden=false;
   panel.replaceChildren(make('p','请选择路线规划或服务时段。'));
@@ -91,19 +98,14 @@ async function displayFeature(feature) {
   panel.replaceChildren(make('p','正在加载…',{role:'status',class:'loading'}));
   panel.dataset.ready='false';
   marker(feature+'-load-begin');
+  const load=preparation.demand(feature,service);
   try {
     if (feature==='route') {
-      const [module,graph]=await Promise.all([
-        import('./features/wayfinding.js'),
-        getJson('/data/graph'),
-      ]);
+      const [module,graph]=await Promise.all([load.script,load.data]);
       if (state.generation!==generation) return;
       module.mountWayfinding(panel,{service,criteria:state.criteria,graph,onCalculated(result){state.route=result;}});
     } else if (feature==='slots') {
-      const [module,windows]=await Promise.all([
-        import('./features/timetable.js'),
-        getJson('/data/windows/'+encodeURIComponent(service.id)),
-      ]);
+      const [module,windows]=await Promise.all([load.script,load.data]);
       if (state.generation!==generation) return;
       module.mountTimetable(panel,{service,criteria:state.criteria,windows,
         travelSeconds:state.route?.status==='reachable'?state.route.seconds:null});
@@ -145,6 +147,20 @@ controls.addEventListener('click',event=>{
   else if (action==='close-view') closeFeature();
 });
 
+function intendFrom(event) {
+  const action=event.target.closest('button')?.id;
+  if (action==='route-view') preparation.intend('route');
+  else if (action==='slots-view') preparation.intend('slots');
+}
+controls.addEventListener('pointerover',intendFrom);
+controls.addEventListener('focusin',intendFrom);
+
+function homeDataDuration() {
+  const entry=performance.getEntriesByType('resource')
+    .find(item=>item.name.endsWith('/data/services'));
+  return entry?entry.duration:null;
+}
+
 async function boot() {
   marker('guide-begin');
   try {
@@ -153,6 +169,7 @@ async function boot() {
     drawCards();
     document.body.dataset.ready='true';
     setStatus('服务信息已载入');
+    preparation.observeHomeData(homeDataDuration());
     marker('guide-ready');
   } catch(error) {
     document.body.dataset.ready='error';

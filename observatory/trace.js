@@ -1,4 +1,10 @@
+import {featureAssets} from '../delivery/compiler.js';
+
 export const phases=['home','search','route','slots'];
+
+export const featureNames=['route','slots'];
+
+const prepareEventTypes=new Set(['prepare-begin','prepare-end','prepare-cancel']);
 
 export function observationInit() {
   performance.setResourceTimingBufferSize(10000);
@@ -32,6 +38,7 @@ export function readObservation() {
     })),
     navigation:performance.getEntriesByType('navigation')[0]?.toJSON(),
     observation:window.guideObservation,
+    prepareEvents:window.guidePrepare?.events??[],
   };
 }
 
@@ -131,6 +138,86 @@ export function groupResources(resources) {
   return groups;
 }
 
+// 资源所属功能：脚本按构建清单的功能边界，数据按服务地址约定。
+export function featureOfResource(manifest,name,type) {
+  if(type==='script') {
+    for(const feature of featureNames) {
+      if(featureAssets(manifest,feature).has(name)) return feature;
+    }
+    return null;
+  }
+  if(name==='data/graph') return 'route';
+  if(name.startsWith('data/windows/')) return 'slots';
+  return null;
+}
+
+// 由页面准备事件还原每个功能的准备窗口；窗口绝不允许早于首页就绪。
+export function prepareWindows(events,marks) {
+  const windows=Object.fromEntries(featureNames.map(feature=>[feature,[]]));
+  const open={};
+  const ordered=[...events].sort((a,b)=>a.t-b.t);
+  for(const event of ordered) {
+    if(!event||!prepareEventTypes.has(event.type)||!featureNames.includes(event.feature)||
+        !Number.isFinite(event.t)||event.t<0) {
+      throw new Error('无效准备事件');
+    }
+    if(event.type==='prepare-begin') {
+      if(open[event.feature]!==undefined) throw new Error('重复准备 '+event.feature);
+      open[event.feature]=event.t;
+    } else {
+      if(open[event.feature]===undefined) throw new Error('准备事件顺序错误');
+      windows[event.feature].push({begin:open[event.feature],end:event.t,cancelled:event.type==='prepare-cancel'});
+      delete open[event.feature];
+    }
+  }
+  for(const feature of featureNames) {
+    if(open[feature]!==undefined) windows[feature].push({begin:open[feature],end:null,cancelled:false});
+  }
+  const ready=markEntry(marks,'guide-ready');
+  for(const feature of featureNames) {
+    for(const item of windows[feature]) {
+      if(item.begin<ready-0.5) throw new Error('准备早于首页就绪');
+    }
+  }
+  return windows;
+}
+
+// 把每个资源归类为首页基线、主动准备或点击触发，并标记准备结果是否被实际使用。
+// 主动准备但未被使用的传输量即准备行为产生的额外传输。
+export function classifyPreparation(resources,events,marks,manifest) {
+  const windows=prepareWindows(events,marks);
+  const loadBegin={};
+  const loadEnd={};
+  for(const feature of featureNames) {
+    loadBegin[feature]=marks.find(mark=>mark.name===feature+'-load-begin')?.time??null;
+    loadEnd[feature]=marks.find(mark=>mark.name===feature+'-load-end')?.time??null;
+  }
+  const perResource=resources.map(resource=>{
+    const feature=featureOfResource(manifest,resource.name,resource.type);
+    if(!feature) return {name:resource.name,feature:null,trigger:'initial',used:null};
+    const prepared=windows[feature]
+      .some(item=>resource.start>=item.begin-0.5&&(item.end===null||resource.start<=item.end+0.5));
+    let trigger;
+    if(prepared) trigger='prepare';
+    else if(loadBegin[feature]!==null&&resource.start>=loadBegin[feature]-0.5) trigger='demand';
+    else trigger='unexpected';
+    const used=loadEnd[feature]!==null&&resource.start<=loadEnd[feature]+0.5;
+    return {name:resource.name,feature,trigger,used};
+  });
+  const transferred=name=>resources.find(item=>item.name===name)?.transferred??0;
+  const preparedList=perResource.filter(item=>item.trigger==='prepare');
+  const wasted=preparedList.filter(item=>!item.used);
+  return {
+    windows,
+    perResource,
+    preparedBytes:preparedList.reduce((sum,item)=>sum+transferred(item.name),0),
+    demandBytes:perResource.filter(item=>item.trigger==='demand')
+      .reduce((sum,item)=>sum+transferred(item.name),0),
+    wasted:wasted.map(item=>item.name),
+    extraTransfer:wasted.reduce((sum,item)=>sum+transferred(item.name),0),
+  };
+}
+
 export function taskMetrics(entries,segments) {
   const totals=Object.fromEntries(phases.map(phase=>[phase,{tasks:0,blocking:0,max:0}]));
   for(const item of entries) {
@@ -146,6 +233,8 @@ export function taskMetrics(entries,segments) {
 export function calculateTrace(raw,origin,manifest,actions) {
   const segments=timeSegments(raw.marks,actions);
   const resources=resourceRecords(raw.resources,origin,manifest,segments);
+  const events=raw.prepareEvents??[];
+  const preparation=classifyPreparation(resources,events,raw.marks,manifest);
   const observations=raw.observation;
   const largest=observations.largest.map(item=>positive(item.start,'largest'));
   const paints=observations.paints.map(item=>({name:item.name,time:positive(item.start,'paint')}));
@@ -155,6 +244,7 @@ export function calculateTrace(raw,origin,manifest,actions) {
   ]));
   return {
     segments,resources,groups:groupResources(resources),
+    preparation,prepareEvents:events,
     blocking:taskMetrics(observations.tasks,segments),
     cls:layoutWindows(observations.shifts),
     stageShifts,

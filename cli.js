@@ -8,7 +8,7 @@ import {inspectReport,reportText} from './observatory/report.js';
 
 const {positionals,values}=parseArgs({allowPositionals:true,options:{
   layout:{type:'string'},output:{type:'string'},config:{type:'string'},
-  directory:{type:'string'},report:{type:'string'},
+  directory:{type:'string'},report:{type:'string'},prepare:{type:'string'},
 }});
 
 async function main() {
@@ -26,8 +26,15 @@ async function main() {
     process.once('SIGTERM',()=>server.stop());
   } else if(command==='examine') {
     const config=values.config?JSON.parse(await fs.readFile(values.config,'utf8')):{};
+    let prepares=config.prepares;
+    if(values.prepare!==undefined) {
+      if(values.prepare==='compare') prepares=[false,true];
+      else if(values.prepare==='off') prepares=[false];
+      else if(values.prepare==='on') prepares=[true];
+      else throw new Error('未知准备策略 '+values.prepare);
+    }
     const result=await examine({scenarios:config.scenarios??defaultScenarios,budgets:config.budgets,
-      layouts:values.layout?[values.layout]:undefined,output:values.output??'results'});
+      layouts:values.layout?[values.layout]:undefined,prepares,output:values.output??'results'});
     console.log(reportText(result.report));
     console.log(result.directory);
     if(!result.report.passed) process.exitCode=2;

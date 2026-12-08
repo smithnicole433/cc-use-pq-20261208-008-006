@@ -1,0 +1,14 @@
+便民导览发布性能验收
+预算超限
+
+lazy 0ac25309ed9ee38471d6475739aab0d73824a1042f5a30dd8df9b5ae81869e42
+  PASS initialGzip 3236.000 / 18000
+  PASS allScriptGzip 8446.000 / 35000
+small-care Chromium 141.0.7390.37
+  PASS homeMs 271.900 / 7000
+  PASS searchMs 0.600 / 1500
+  PASS routeMs 152.600 / 3000
+  PASS slotsMs 169.300 / 3000
+  PASS homeTransfer 6439.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  FAIL cls 0.511 / 0.5

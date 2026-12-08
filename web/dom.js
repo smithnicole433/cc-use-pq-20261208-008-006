@@ -29,8 +29,8 @@ export function field(label,input) {
   return wrapper;
 }
 
-export async function getJson(path) {
-  const result=await fetch(path,{cache:'no-store'});
+export async function getJson(path,options={}) {
+  const result=await fetch(path,{cache:'no-store',signal:options.signal});
   if (!result.ok) throw new Error('服务暂不可用 '+result.status);
   return result.json();
 }

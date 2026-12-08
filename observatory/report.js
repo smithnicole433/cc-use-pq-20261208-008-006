@@ -4,17 +4,22 @@ import {randomUUID} from 'node:crypto';
 import {isDeepStrictEqual} from 'node:util';
 import {checkManifest} from '../delivery/compiler.js';
 import {gateBuild,compareBuilds} from './gate.js';
-import {groupResources,layoutWindows,taskMetrics} from './trace.js';
+import {groupResources,layoutWindows,taskMetrics,classifyPreparation} from './trace.js';
 import {scenarioList} from './scenarios.js';
 
 export function reportText(report) {
   const lines=['便民导览发布性能验收',report.passed?'预算通过':'预算超限'];
   for(const result of report.results) {
-    lines.push('',result.assets.layout+' '+result.assets.identity);
+    lines.push('',result.assets.layout+' '+(result.prepare?'准备启用':'无准备')+' '+result.assets.identity);
     for(const check of result.assetChecks) lines.push(textCheck(check));
     for(const item of result.scenarios) {
       lines.push(item.spec.name+' Chromium '+item.browser);
       for(const check of item.checks) lines.push(textCheck(check));
+      const preparation=item.preparation;
+      if(preparation&&(preparation.prepared||preparation.demand)) {
+        lines.push('  资源触发：主动准备 '+preparation.prepared+' 项，点击触发 '+preparation.demand+
+          ' 项，准备未使用 '+preparation.wasted+' 项（额外传输 '+preparation.extraTransfer+' 字节）');
+      }
     }
   }
   if(report.comparison) {
@@ -41,13 +46,14 @@ export function verifyEvidence(report) {
     throw new Error('报告格式无效');
   }
   const results=[];
-  const layouts=new Set();
+  const variants=new Set();
   for(let index=0;index<report.results.length;index++) {
     const evidence=report.evidence[index];
     const manifest=checkManifest(evidence.manifest);
-    if(layouts.has(manifest.layout)) throw new Error('重复构建模式');
-    layouts.add(manifest.layout);
     const result=report.results[index];
+    const variant=manifest.layout+'|'+(result.prepare===true);
+    if(variants.has(variant)) throw new Error('重复构建变体');
+    variants.add(variant);
     const specs=scenarioList(result.scenarios.map(item=>item.spec));
     for(const sample of evidence.samples) {
       const trace=sample.trace;
@@ -58,10 +64,12 @@ export function verifyEvidence(report) {
         if(!Number.isFinite(resource.transferred)||resource.transferred<0) throw new Error('报告资源字节无效');
       }
       same(trace.groups,groupResources(trace.resources),'报告资源按阶段汇总不一致');
+      same(trace.preparation,classifyPreparation(trace.resources,trace.prepareEvents??[],trace.marks,manifest),
+        '报告准备分类不一致');
       same(trace.cls,layoutWindows(trace.rawShifts),'报告布局得分不一致');
       same(trace.blocking,taskMetrics(trace.rawTasks,trace.segments),'报告阻塞时间不一致');
     }
-    const recalculated=gateBuild(manifest,specs,evidence.samples,result.budgets);
+    const recalculated=gateBuild(manifest,specs,evidence.samples,result.budgets,result.prepare===true);
     same(result,recalculated,'报告预算汇总不一致');
     results.push(recalculated);
   }

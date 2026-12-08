@@ -10,6 +10,7 @@ export const limits={
   homeTransfer:600000,
   blockingMs:1300,
   cls:0.5,
+  extraTransfer:20000,
 };
 
 export function validateLimits(raw={}) {
@@ -35,15 +36,32 @@ function evaluate(key,value,budgets) {
   return {metric:key,value,limit:budgets[key],passed:value<=budgets[key]};
 }
 
-export function checkFeatureBoundary(sample,manifest,actions) {
+export function checkFeatureBoundary(sample,manifest,actions,prepare=false) {
   const trace=sample.trace;
   const loaded=new Set(trace.groups.home.scriptNames);
   const expected=staticClosure(manifest,manifest.entrance);
   if(loaded.size!==expected.size||[...loaded].some(name=>!expected.has(name))) {
     throw new Error('实际首屏脚本不符合静态依赖');
   }
-  if(trace.groups.search.scriptNames.some(name=>!loaded.has(name))) {
-    throw new Error('查询时出现非预期功能脚本');
+  const classification=trace.preparation?.perResource??[];
+  const classified=new Map(classification.map(item=>[item.name,item]));
+  if((trace.resources??[]).some(item=>item.phase==='home'&&classified.get(item.name)?.feature)) {
+    throw new Error('首屏阶段出现功能资源');
+  }
+  const searchExtra=trace.groups.search.scriptNames.filter(name=>!loaded.has(name));
+  for(const name of searchExtra) {
+    if(!prepare||classified.get(name)?.trigger!=='prepare') throw new Error('查询时出现非预期功能脚本');
+    loaded.add(name);
+  }
+  for(const item of classification) {
+    if(!item.feature) continue;
+    if(item.trigger==='prepare') {
+      if(!prepare) throw new Error('未启用准备却出现准备资源 '+item.name);
+    } else if(item.trigger==='demand') {
+      if(!actions.includes(item.feature)) throw new Error('非选择功能出现请求 '+item.name);
+    } else if(item.trigger!=='initial') {
+      throw new Error('功能资源无法归类 '+item.name);
+    }
   }
   for(const action of actions) {
     const allowed=featureAssets(manifest,action);
@@ -64,15 +82,30 @@ export function checkFeatureBoundary(sample,manifest,actions) {
   for(const action of ['route','slots'].filter(action=>!actions.includes(action))) {
     if(trace.groups[action].scriptNames.length||trace.groups[action].dataBytes) throw new Error('非选择功能出现请求');
   }
-  const unexpected=sample.requests.filter(request=>![200,204].includes(request.status));
-  if(unexpected.length) throw new Error('实验出现未成功请求');
+  const completed=new Set();
+  for(const request of sample.requests) {
+    if(request.status==='aborted') {
+      const feature=request.path==='/data/graph'?'route':
+        request.path.startsWith('/data/windows/')?'slots':null;
+      const cancelled=feature!==null&&
+        (trace.preparation?.windows?.[feature]??[]).some(item=>item.cancelled);
+      if(!cancelled) throw new Error('出现未预期的中止请求 '+request.path);
+      continue;
+    }
+    if(![200,204].includes(request.status)) throw new Error('实验出现未成功请求');
+    if(request.path.startsWith('/data/')) {
+      if(completed.has(request.path)) throw new Error('重复下载数据资源 '+request.path);
+      completed.add(request.path);
+    }
+  }
 }
 
-export function evaluateScenario(spec,samples,manifest,budgets) {
+export function evaluateScenario(spec,samples,manifest,budgets,prepare=false) {
   const ids=new Set();
   const versions=new Set();
   for(const sample of samples) {
     if(sample.name!==spec.name||sample.identity!==manifest.identity||sample.layout!==manifest.layout||
+        (sample.prepare??false)!==prepare||
         !Number.isInteger(sample.sample)||sample.sample<1||sample.sample>spec.samples||ids.has(sample.sample)) {
       throw new Error('样本与工况或构建不匹配');
     }
@@ -80,7 +113,7 @@ export function evaluateScenario(spec,samples,manifest,budgets) {
     versions.add(sample.browser);
     const phases=sample.trace.segments.map(item=>item.phase);
     if(JSON.stringify(phases)!==JSON.stringify(['home','search',...spec.actions])) throw new Error('工况动作不匹配');
-    checkFeatureBoundary(sample,manifest,spec.actions);
+    checkFeatureBoundary(sample,manifest,spec.actions,prepare);
   }
   if(ids.size!==spec.samples||versions.size!==1) throw new Error('样本缺失或浏览器版本混用');
   const distributions={};
@@ -91,21 +124,32 @@ export function evaluateScenario(spec,samples,manifest,budgets) {
   distributions.blockingMs=metric(samples.map(sample=>Object.values(sample.trace.blocking)
     .reduce((sum,item)=>sum+item.blocking,0)));
   distributions.cls=metric(samples.map(sample=>sample.trace.cls));
+  distributions.extraTransfer=metric(samples.map(sample=>sample.trace.preparation?.extraTransfer??0));
+  const preparation={prepared:0,demand:0,wasted:0,extraTransfer:0};
+  for(const sample of samples) {
+    preparation.extraTransfer+=sample.trace.preparation?.extraTransfer??0;
+    for(const item of sample.trace.preparation?.perResource??[]) {
+      if(item.trigger==='prepare') {
+        preparation.prepared++;
+        if(!item.used) preparation.wasted++;
+      } else if(item.trigger==='demand') preparation.demand++;
+    }
+  }
   const checks=Object.entries(distributions).map(([key,value])=>evaluate(key,value.p95,budgets));
   return {
-    spec,browser:[...versions][0],distributions,checks,
+    spec,browser:[...versions][0],distributions,checks,preparation,
     passed:checks.every(item=>item.passed),
   };
 }
 
-export function gateBuild(manifest,specs,samples,input) {
+export function gateBuild(manifest,specs,samples,input,prepare=false) {
   const budgets=validateLimits(input);
   const assets=assetBudget(manifest);
   const assetChecks=['initialGzip','allScriptGzip'].map(key=>evaluate(key,assets[key],budgets));
   if(samples.some(sample=>!specs.some(spec=>spec.name===sample.name))) throw new Error('未知样本工况');
-  const scenarios=specs.map(spec=>evaluateScenario(spec,samples.filter(item=>item.name===spec.name),manifest,budgets));
+  const scenarios=specs.map(spec=>evaluateScenario(spec,samples.filter(item=>item.name===spec.name),manifest,budgets,prepare));
   return {
-    assets,budgets,assetChecks,scenarios,
+    assets,budgets,assetChecks,scenarios,prepare,
     passed:assetChecks.every(item=>item.passed)&&scenarios.every(item=>item.passed),
   };
 }

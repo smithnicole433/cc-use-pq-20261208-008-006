@@ -1,0 +1,90 @@
+便民导览发布性能验收
+预算通过
+
+lazy 无准备 b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2
+  PASS initialGzip 5218.000 / 18000
+  PASS allScriptGzip 10430.000 / 35000
+read-then-route Chromium 141.0.7390.37
+  PASS homeMs 75.500 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 227.000 / 3000
+  PASS homeTransfer 8074.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.040 / 0.5
+  PASS extraTransfer 0.000 / 8000
+  资源触发：主动准备 0 项，点击触发 2 项，准备未使用 0 项（额外传输 0 字节）
+switch-to-slots Chromium 141.0.7390.37
+  PASS homeMs 70.300 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS slotsMs 138.800 / 3000
+  PASS homeTransfer 8074.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.040 / 0.5
+  PASS extraTransfer 0.000 / 8000
+  资源触发：主动准备 0 项，点击触发 2 项，准备未使用 0 项（额外传输 0 字节）
+weak-read-then-route Chromium 141.0.7390.37
+  PASS homeMs 586.500 / 7000
+  PASS searchMs 0.500 / 1500
+  PASS routeMs 254.400 / 3000
+  PASS homeTransfer 8074.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.040 / 0.5
+  PASS extraTransfer 0.000 / 8000
+  资源触发：主动准备 0 项，点击触发 2 项，准备未使用 0 项（额外传输 0 字节）
+
+lazy 准备启用 b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2
+  PASS initialGzip 5218.000 / 18000
+  PASS allScriptGzip 10430.000 / 35000
+read-then-route Chromium 141.0.7390.37
+  PASS homeMs 77.900 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS routeMs 11.900 / 3000
+  PASS homeTransfer 8074.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.040 / 0.5
+  PASS extraTransfer 0.000 / 8000
+  资源触发：主动准备 2 项，点击触发 0 项，准备未使用 0 项（额外传输 0 字节）
+switch-to-slots Chromium 141.0.7390.37
+  PASS homeMs 73.500 / 7000
+  PASS searchMs 0.300 / 1500
+  PASS slotsMs 142.900 / 3000
+  PASS homeTransfer 8074.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.040 / 0.5
+  PASS extraTransfer 3082.000 / 8000
+  资源触发：主动准备 2 项，点击触发 2 项，准备未使用 2 项（额外传输 3082 字节）
+weak-read-then-route Chromium 141.0.7390.37
+  PASS homeMs 570.400 / 7000
+  PASS searchMs 0.400 / 1500
+  PASS routeMs 244.500 / 3000
+  PASS homeTransfer 8074.000 / 600000
+  PASS blockingMs 0.000 / 1300
+  PASS cls 0.040 / 0.5
+  PASS extraTransfer 0.000 / 8000
+  资源触发：主动准备 0 项，点击触发 2 项，准备未使用 0 项（额外传输 0 字节）
+
+候选减基准，首屏 gzip 0 字节
+read-then-route
+  homeMs 2.400
+  searchMs -0.000
+  routeMs -215.100
+  homeTransfer 0.000
+  blockingMs 0.000
+  cls 0.000
+  extraTransfer 0.000
+switch-to-slots
+  homeMs 3.200
+  searchMs 0.000
+  slotsMs 4.100
+  homeTransfer 0.000
+  blockingMs 0.000
+  cls 0.000
+  extraTransfer 3082.000
+weak-read-then-route
+  homeMs -16.100
+  searchMs -0.100
+  routeMs -9.900
+  homeTransfer 0.000
+  blockingMs 0.000
+  cls 0.000
+  extraTransfer 0.000

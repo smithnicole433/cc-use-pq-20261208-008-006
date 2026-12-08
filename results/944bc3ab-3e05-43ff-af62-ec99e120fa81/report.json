@@ -1,0 +1,3618 @@
+{
+  "schema": 1,
+  "createdAt": "2026-12-08T20:06:50.173Z",
+  "results": [
+    {
+      "assets": {
+        "layout": "lazy",
+        "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+        "initialGzip": 5218,
+        "routeGzip": 3236,
+        "slotsGzip": 1976,
+        "sharedDeferredGzip": 0,
+        "allScriptGzip": 10430,
+        "initial": [
+          "code/shell.c43f6203.js"
+        ],
+        "route": [
+          "code/wayfinding.6e1cd213.js"
+        ],
+        "slots": [
+          "code/timetable.197488be.js"
+        ]
+      },
+      "budgets": {
+        "initialGzip": 18000,
+        "allScriptGzip": 35000,
+        "homeMs": 7000,
+        "searchMs": 1500,
+        "routeMs": 3000,
+        "slotsMs": 3000,
+        "homeTransfer": 600000,
+        "blockingMs": 1300,
+        "cls": 0.5,
+        "extraTransfer": 8000
+      },
+      "assetChecks": [
+        {
+          "metric": "initialGzip",
+          "value": 5218,
+          "limit": 18000,
+          "passed": true
+        },
+        {
+          "metric": "allScriptGzip",
+          "value": 10430,
+          "limit": 35000,
+          "passed": true
+        }
+      ],
+      "scenarios": [
+        {
+          "spec": {
+            "name": "read-then-route",
+            "service": "care",
+            "actions": [
+              "route"
+            ],
+            "day": 1,
+            "minutes": 600,
+            "mode": "stepfree",
+            "from": "gate",
+            "category": "",
+            "closedEdges": [],
+            "extra": 0,
+            "people": 1,
+            "samples": 1,
+            "latency": 15,
+            "throughput": 20000,
+            "cpu": 1,
+            "servicesDelay": 0,
+            "graphDelay": 200,
+            "windowsDelay": 0,
+            "width": 1100,
+            "height": 800,
+            "textScale": 1,
+            "readMs": 1800,
+            "hover": null,
+            "interrupt": null,
+            "prepareDelayMs": 300
+          },
+          "browser": "141.0.7390.37",
+          "distributions": {
+            "homeMs": {
+              "count": 1,
+              "min": 75.5,
+              "p50": 75.5,
+              "p95": 75.5,
+              "max": 75.5
+            },
+            "searchMs": {
+              "count": 1,
+              "min": 0.30000000074505806,
+              "p50": 0.30000000074505806,
+              "p95": 0.30000000074505806,
+              "max": 0.30000000074505806
+            },
+            "routeMs": {
+              "count": 1,
+              "min": 227,
+              "p50": 227,
+              "p95": 227,
+              "max": 227
+            },
+            "homeTransfer": {
+              "count": 1,
+              "min": 8074,
+              "p50": 8074,
+              "p95": 8074,
+              "max": 8074
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "cls": {
+              "count": 1,
+              "min": 0.04027012306301653,
+              "p50": 0.04027012306301653,
+              "p95": 0.04027012306301653,
+              "max": 0.04027012306301653
+            },
+            "extraTransfer": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "homeMs",
+              "value": 75.5,
+              "limit": 7000,
+              "passed": true
+            },
+            {
+              "metric": "searchMs",
+              "value": 0.30000000074505806,
+              "limit": 1500,
+              "passed": true
+            },
+            {
+              "metric": "routeMs",
+              "value": 227,
+              "limit": 3000,
+              "passed": true
+            },
+            {
+              "metric": "homeTransfer",
+              "value": 8074,
+              "limit": 600000,
+              "passed": true
+            },
+            {
+              "metric": "blockingMs",
+              "value": 0,
+              "limit": 1300,
+              "passed": true
+            },
+            {
+              "metric": "cls",
+              "value": 0.04027012306301653,
+              "limit": 0.5,
+              "passed": true
+            },
+            {
+              "metric": "extraTransfer",
+              "value": 0,
+              "limit": 8000,
+              "passed": true
+            }
+          ],
+          "preparation": {
+            "prepared": 0,
+            "demand": 2,
+            "wasted": 0,
+            "extraTransfer": 0
+          },
+          "passed": true
+        },
+        {
+          "spec": {
+            "name": "switch-to-slots",
+            "service": "care",
+            "actions": [
+              "slots"
+            ],
+            "day": 1,
+            "minutes": 600,
+            "mode": "stepfree",
+            "from": "gate",
+            "category": "",
+            "closedEdges": [],
+            "extra": 0,
+            "people": 1,
+            "samples": 1,
+            "latency": 15,
+            "throughput": 20000,
+            "cpu": 1,
+            "servicesDelay": 0,
+            "graphDelay": 600,
+            "windowsDelay": 120,
+            "width": 1100,
+            "height": 800,
+            "textScale": 1,
+            "readMs": 0,
+            "hover": null,
+            "interrupt": "route",
+            "prepareDelayMs": 300
+          },
+          "browser": "141.0.7390.37",
+          "distributions": {
+            "homeMs": {
+              "count": 1,
+              "min": 70.30000000074506,
+              "p50": 70.30000000074506,
+              "p95": 70.30000000074506,
+              "max": 70.30000000074506
+            },
+            "searchMs": {
+              "count": 1,
+              "min": 0.30000000074505806,
+              "p50": 0.30000000074505806,
+              "p95": 0.30000000074505806,
+              "max": 0.30000000074505806
+            },
+            "slotsMs": {
+              "count": 1,
+              "min": 138.80000000074506,
+              "p50": 138.80000000074506,
+              "p95": 138.80000000074506,
+              "max": 138.80000000074506
+            },
+            "homeTransfer": {
+              "count": 1,
+              "min": 8074,
+              "p50": 8074,
+              "p95": 8074,
+              "max": 8074
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "cls": {
+              "count": 1,
+              "min": 0.04027012306301653,
+              "p50": 0.04027012306301653,
+              "p95": 0.04027012306301653,
+              "max": 0.04027012306301653
+            },
+            "extraTransfer": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "homeMs",
+              "value": 70.30000000074506,
+              "limit": 7000,
+              "passed": true
+            },
+            {
+              "metric": "searchMs",
+              "value": 0.30000000074505806,
+              "limit": 1500,
+              "passed": true
+            },
+            {
+              "metric": "slotsMs",
+              "value": 138.80000000074506,
+              "limit": 3000,
+              "passed": true
+            },
+            {
+              "metric": "homeTransfer",
+              "value": 8074,
+              "limit": 600000,
+              "passed": true
+            },
+            {
+              "metric": "blockingMs",
+              "value": 0,
+              "limit": 1300,
+              "passed": true
+            },
+            {
+              "metric": "cls",
+              "value": 0.04027012306301653,
+              "limit": 0.5,
+              "passed": true
+            },
+            {
+              "metric": "extraTransfer",
+              "value": 0,
+              "limit": 8000,
+              "passed": true
+            }
+          ],
+          "preparation": {
+            "prepared": 0,
+            "demand": 2,
+            "wasted": 0,
+            "extraTransfer": 0
+          },
+          "passed": true
+        },
+        {
+          "spec": {
+            "name": "weak-read-then-route",
+            "service": "care",
+            "actions": [
+              "route"
+            ],
+            "day": 1,
+            "minutes": 600,
+            "mode": "stepfree",
+            "from": "gate",
+            "category": "",
+            "closedEdges": [],
+            "extra": 0,
+            "people": 1,
+            "samples": 1,
+            "latency": 150,
+            "throughput": 800,
+            "cpu": 2,
+            "servicesDelay": 0,
+            "graphDelay": 150,
+            "windowsDelay": 0,
+            "width": 1100,
+            "height": 800,
+            "textScale": 1,
+            "readMs": 1500,
+            "hover": null,
+            "interrupt": null,
+            "prepareDelayMs": 300
+          },
+          "browser": "141.0.7390.37",
+          "distributions": {
+            "homeMs": {
+              "count": 1,
+              "min": 586.5,
+              "p50": 586.5,
+              "p95": 586.5,
+              "max": 586.5
+            },
+            "searchMs": {
+              "count": 1,
+              "min": 0.5,
+              "p50": 0.5,
+              "p95": 0.5,
+              "max": 0.5
+            },
+            "routeMs": {
+              "count": 1,
+              "min": 254.40000000223517,
+              "p50": 254.40000000223517,
+              "p95": 254.40000000223517,
+              "max": 254.40000000223517
+            },
+            "homeTransfer": {
+              "count": 1,
+              "min": 8074,
+              "p50": 8074,
+              "p95": 8074,
+              "max": 8074
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "cls": {
+              "count": 1,
+              "min": 0.04027012306301653,
+              "p50": 0.04027012306301653,
+              "p95": 0.04027012306301653,
+              "max": 0.04027012306301653
+            },
+            "extraTransfer": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "homeMs",
+              "value": 586.5,
+              "limit": 7000,
+              "passed": true
+            },
+            {
+              "metric": "searchMs",
+              "value": 0.5,
+              "limit": 1500,
+              "passed": true
+            },
+            {
+              "metric": "routeMs",
+              "value": 254.40000000223517,
+              "limit": 3000,
+              "passed": true
+            },
+            {
+              "metric": "homeTransfer",
+              "value": 8074,
+              "limit": 600000,
+              "passed": true
+            },
+            {
+              "metric": "blockingMs",
+              "value": 0,
+              "limit": 1300,
+              "passed": true
+            },
+            {
+              "metric": "cls",
+              "value": 0.04027012306301653,
+              "limit": 0.5,
+              "passed": true
+            },
+            {
+              "metric": "extraTransfer",
+              "value": 0,
+              "limit": 8000,
+              "passed": true
+            }
+          ],
+          "preparation": {
+            "prepared": 0,
+            "demand": 2,
+            "wasted": 0,
+            "extraTransfer": 0
+          },
+          "passed": true
+        }
+      ],
+      "prepare": false,
+      "passed": true
+    },
+    {
+      "assets": {
+        "layout": "lazy",
+        "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+        "initialGzip": 5218,
+        "routeGzip": 3236,
+        "slotsGzip": 1976,
+        "sharedDeferredGzip": 0,
+        "allScriptGzip": 10430,
+        "initial": [
+          "code/shell.c43f6203.js"
+        ],
+        "route": [
+          "code/wayfinding.6e1cd213.js"
+        ],
+        "slots": [
+          "code/timetable.197488be.js"
+        ]
+      },
+      "budgets": {
+        "initialGzip": 18000,
+        "allScriptGzip": 35000,
+        "homeMs": 7000,
+        "searchMs": 1500,
+        "routeMs": 3000,
+        "slotsMs": 3000,
+        "homeTransfer": 600000,
+        "blockingMs": 1300,
+        "cls": 0.5,
+        "extraTransfer": 8000
+      },
+      "assetChecks": [
+        {
+          "metric": "initialGzip",
+          "value": 5218,
+          "limit": 18000,
+          "passed": true
+        },
+        {
+          "metric": "allScriptGzip",
+          "value": 10430,
+          "limit": 35000,
+          "passed": true
+        }
+      ],
+      "scenarios": [
+        {
+          "spec": {
+            "name": "read-then-route",
+            "service": "care",
+            "actions": [
+              "route"
+            ],
+            "day": 1,
+            "minutes": 600,
+            "mode": "stepfree",
+            "from": "gate",
+            "category": "",
+            "closedEdges": [],
+            "extra": 0,
+            "people": 1,
+            "samples": 1,
+            "latency": 15,
+            "throughput": 20000,
+            "cpu": 1,
+            "servicesDelay": 0,
+            "graphDelay": 200,
+            "windowsDelay": 0,
+            "width": 1100,
+            "height": 800,
+            "textScale": 1,
+            "readMs": 1800,
+            "hover": null,
+            "interrupt": null,
+            "prepareDelayMs": 300
+          },
+          "browser": "141.0.7390.37",
+          "distributions": {
+            "homeMs": {
+              "count": 1,
+              "min": 77.89999999850988,
+              "p50": 77.89999999850988,
+              "p95": 77.89999999850988,
+              "max": 77.89999999850988
+            },
+            "searchMs": {
+              "count": 1,
+              "min": 0.29999999701976776,
+              "p50": 0.29999999701976776,
+              "p95": 0.29999999701976776,
+              "max": 0.29999999701976776
+            },
+            "routeMs": {
+              "count": 1,
+              "min": 11.899999998509884,
+              "p50": 11.899999998509884,
+              "p95": 11.899999998509884,
+              "max": 11.899999998509884
+            },
+            "homeTransfer": {
+              "count": 1,
+              "min": 8074,
+              "p50": 8074,
+              "p95": 8074,
+              "max": 8074
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "cls": {
+              "count": 1,
+              "min": 0.04027012306301653,
+              "p50": 0.04027012306301653,
+              "p95": 0.04027012306301653,
+              "max": 0.04027012306301653
+            },
+            "extraTransfer": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "homeMs",
+              "value": 77.89999999850988,
+              "limit": 7000,
+              "passed": true
+            },
+            {
+              "metric": "searchMs",
+              "value": 0.29999999701976776,
+              "limit": 1500,
+              "passed": true
+            },
+            {
+              "metric": "routeMs",
+              "value": 11.899999998509884,
+              "limit": 3000,
+              "passed": true
+            },
+            {
+              "metric": "homeTransfer",
+              "value": 8074,
+              "limit": 600000,
+              "passed": true
+            },
+            {
+              "metric": "blockingMs",
+              "value": 0,
+              "limit": 1300,
+              "passed": true
+            },
+            {
+              "metric": "cls",
+              "value": 0.04027012306301653,
+              "limit": 0.5,
+              "passed": true
+            },
+            {
+              "metric": "extraTransfer",
+              "value": 0,
+              "limit": 8000,
+              "passed": true
+            }
+          ],
+          "preparation": {
+            "prepared": 2,
+            "demand": 0,
+            "wasted": 0,
+            "extraTransfer": 0
+          },
+          "passed": true
+        },
+        {
+          "spec": {
+            "name": "switch-to-slots",
+            "service": "care",
+            "actions": [
+              "slots"
+            ],
+            "day": 1,
+            "minutes": 600,
+            "mode": "stepfree",
+            "from": "gate",
+            "category": "",
+            "closedEdges": [],
+            "extra": 0,
+            "people": 1,
+            "samples": 1,
+            "latency": 15,
+            "throughput": 20000,
+            "cpu": 1,
+            "servicesDelay": 0,
+            "graphDelay": 600,
+            "windowsDelay": 120,
+            "width": 1100,
+            "height": 800,
+            "textScale": 1,
+            "readMs": 0,
+            "hover": null,
+            "interrupt": "route",
+            "prepareDelayMs": 300
+          },
+          "browser": "141.0.7390.37",
+          "distributions": {
+            "homeMs": {
+              "count": 1,
+              "min": 73.5,
+              "p50": 73.5,
+              "p95": 73.5,
+              "max": 73.5
+            },
+            "searchMs": {
+              "count": 1,
+              "min": 0.30000000074505806,
+              "p50": 0.30000000074505806,
+              "p95": 0.30000000074505806,
+              "max": 0.30000000074505806
+            },
+            "slotsMs": {
+              "count": 1,
+              "min": 142.90000000223517,
+              "p50": 142.90000000223517,
+              "p95": 142.90000000223517,
+              "max": 142.90000000223517
+            },
+            "homeTransfer": {
+              "count": 1,
+              "min": 8074,
+              "p50": 8074,
+              "p95": 8074,
+              "max": 8074
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "cls": {
+              "count": 1,
+              "min": 0.04027012306301653,
+              "p50": 0.04027012306301653,
+              "p95": 0.04027012306301653,
+              "max": 0.04027012306301653
+            },
+            "extraTransfer": {
+              "count": 1,
+              "min": 3082,
+              "p50": 3082,
+              "p95": 3082,
+              "max": 3082
+            }
+          },
+          "checks": [
+            {
+              "metric": "homeMs",
+              "value": 73.5,
+              "limit": 7000,
+              "passed": true
+            },
+            {
+              "metric": "searchMs",
+              "value": 0.30000000074505806,
+              "limit": 1500,
+              "passed": true
+            },
+            {
+              "metric": "slotsMs",
+              "value": 142.90000000223517,
+              "limit": 3000,
+              "passed": true
+            },
+            {
+              "metric": "homeTransfer",
+              "value": 8074,
+              "limit": 600000,
+              "passed": true
+            },
+            {
+              "metric": "blockingMs",
+              "value": 0,
+              "limit": 1300,
+              "passed": true
+            },
+            {
+              "metric": "cls",
+              "value": 0.04027012306301653,
+              "limit": 0.5,
+              "passed": true
+            },
+            {
+              "metric": "extraTransfer",
+              "value": 3082,
+              "limit": 8000,
+              "passed": true
+            }
+          ],
+          "preparation": {
+            "prepared": 2,
+            "demand": 2,
+            "wasted": 2,
+            "extraTransfer": 3082
+          },
+          "passed": true
+        },
+        {
+          "spec": {
+            "name": "weak-read-then-route",
+            "service": "care",
+            "actions": [
+              "route"
+            ],
+            "day": 1,
+            "minutes": 600,
+            "mode": "stepfree",
+            "from": "gate",
+            "category": "",
+            "closedEdges": [],
+            "extra": 0,
+            "people": 1,
+            "samples": 1,
+            "latency": 150,
+            "throughput": 800,
+            "cpu": 2,
+            "servicesDelay": 0,
+            "graphDelay": 150,
+            "windowsDelay": 0,
+            "width": 1100,
+            "height": 800,
+            "textScale": 1,
+            "readMs": 1500,
+            "hover": null,
+            "interrupt": null,
+            "prepareDelayMs": 300
+          },
+          "browser": "141.0.7390.37",
+          "distributions": {
+            "homeMs": {
+              "count": 1,
+              "min": 570.3999999985099,
+              "p50": 570.3999999985099,
+              "p95": 570.3999999985099,
+              "max": 570.3999999985099
+            },
+            "searchMs": {
+              "count": 1,
+              "min": 0.3999999985098839,
+              "p50": 0.3999999985098839,
+              "p95": 0.3999999985098839,
+              "max": 0.3999999985098839
+            },
+            "routeMs": {
+              "count": 1,
+              "min": 244.5,
+              "p50": 244.5,
+              "p95": 244.5,
+              "max": 244.5
+            },
+            "homeTransfer": {
+              "count": 1,
+              "min": 8074,
+              "p50": 8074,
+              "p95": 8074,
+              "max": 8074
+            },
+            "blockingMs": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            },
+            "cls": {
+              "count": 1,
+              "min": 0.04027012306301653,
+              "p50": 0.04027012306301653,
+              "p95": 0.04027012306301653,
+              "max": 0.04027012306301653
+            },
+            "extraTransfer": {
+              "count": 1,
+              "min": 0,
+              "p50": 0,
+              "p95": 0,
+              "max": 0
+            }
+          },
+          "checks": [
+            {
+              "metric": "homeMs",
+              "value": 570.3999999985099,
+              "limit": 7000,
+              "passed": true
+            },
+            {
+              "metric": "searchMs",
+              "value": 0.3999999985098839,
+              "limit": 1500,
+              "passed": true
+            },
+            {
+              "metric": "routeMs",
+              "value": 244.5,
+              "limit": 3000,
+              "passed": true
+            },
+            {
+              "metric": "homeTransfer",
+              "value": 8074,
+              "limit": 600000,
+              "passed": true
+            },
+            {
+              "metric": "blockingMs",
+              "value": 0,
+              "limit": 1300,
+              "passed": true
+            },
+            {
+              "metric": "cls",
+              "value": 0.04027012306301653,
+              "limit": 0.5,
+              "passed": true
+            },
+            {
+              "metric": "extraTransfer",
+              "value": 0,
+              "limit": 8000,
+              "passed": true
+            }
+          ],
+          "preparation": {
+            "prepared": 0,
+            "demand": 2,
+            "wasted": 0,
+            "extraTransfer": 0
+          },
+          "passed": true
+        }
+      ],
+      "prepare": true,
+      "passed": true
+    }
+  ],
+  "evidence": [
+    {
+      "manifest": {
+        "schema": 1,
+        "layout": "lazy",
+        "entrance": "code/shell.c43f6203.js",
+        "assets": {
+          "code/shell.c43f6203.js": {
+            "kind": "script",
+            "bytes": 14467,
+            "gzip": 5218,
+            "brotli": 4279,
+            "hash": "59a1c21680ca7f9720f4d33ffd095b8818a3b5eb06ca7c93d7aac05ad00bc410",
+            "imports": [],
+            "dynamic": [
+              "code/wayfinding.6e1cd213.js",
+              "code/timetable.197488be.js"
+            ],
+            "sources": [
+              "domain/community.js",
+              "web/dom.js",
+              "web/prepare.js",
+              "web/shell.js"
+            ]
+          },
+          "code/timetable.197488be.js": {
+            "kind": "script",
+            "bytes": 4733,
+            "gzip": 1976,
+            "brotli": 1620,
+            "hash": "f425b1ae73a9b07b51f664c5ebf912128c6411f30f48db6615bbd17e7d398c5e",
+            "imports": [
+              "code/shell.c43f6203.js"
+            ],
+            "dynamic": [],
+            "sources": [
+              "domain/appointments.js",
+              "web/features/timetable.js"
+            ]
+          },
+          "code/wayfinding.6e1cd213.js": {
+            "kind": "script",
+            "bytes": 8901,
+            "gzip": 3236,
+            "brotli": 2782,
+            "hash": "753dfe1dc368c478d9ed0c87508405a8ca88f03972533eeb9bc932d182159776",
+            "imports": [
+              "code/shell.c43f6203.js"
+            ],
+            "dynamic": [],
+            "sources": [
+              "domain/journey.js",
+              "web/features/wayfinding.js"
+            ]
+          },
+          "index.html": {
+            "kind": "html",
+            "bytes": 872,
+            "gzip": 594,
+            "brotli": 363,
+            "hash": "550e75c6dfe096377c0ecebed2f42a459a07c727ad8bc9ffd7ac821a39175e25",
+            "imports": [],
+            "dynamic": [],
+            "sources": []
+          },
+          "guide.css": {
+            "kind": "style",
+            "bytes": 2511,
+            "gzip": 1016,
+            "brotli": 829,
+            "hash": "8d659944a4ea5392ba6f55e1bac2379bef8b1887c5e62d48f688affb12944ec3",
+            "imports": [],
+            "dynamic": [],
+            "sources": []
+          }
+        },
+        "features": {
+          "slots": "code/timetable.197488be.js",
+          "route": "code/wayfinding.6e1cd213.js"
+        },
+        "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2"
+      },
+      "samples": [
+        {
+          "schema": 1,
+          "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+          "layout": "lazy",
+          "prepare": false,
+          "name": "read-then-route",
+          "sample": 1,
+          "browser": "141.0.7390.37",
+          "origin": "http://127.0.0.1:38523",
+          "trace": {
+            "segments": [
+              {
+                "phase": "home",
+                "begin": 0,
+                "end": 75.5,
+                "duration": 75.5
+              },
+              {
+                "phase": "search",
+                "begin": 163.89999999850988,
+                "end": 164.19999999925494,
+                "duration": 0.30000000074505806
+              },
+              {
+                "phase": "route",
+                "begin": 2046.699999999255,
+                "end": 2273.699999999255,
+                "duration": 227
+              }
+            ],
+            "resources": [
+              {
+                "name": "guide.css",
+                "type": "style",
+                "phase": "home",
+                "start": 22,
+                "duration": 21.600000001490116,
+                "transferred": 1129,
+                "encoded": 829,
+                "decoded": 2511,
+                "cache": false
+              },
+              {
+                "name": "code/shell.c43f6203.js",
+                "type": "script",
+                "phase": "home",
+                "start": 22.100000001490116,
+                "duration": 24.899999998509884,
+                "transferred": 4579,
+                "encoded": 4279,
+                "decoded": 14467,
+                "cache": false
+              },
+              {
+                "name": "data/services",
+                "type": "data",
+                "phase": "home",
+                "start": 53.30000000074506,
+                "duration": 21.599999997764826,
+                "transferred": 1703,
+                "encoded": 1403,
+                "decoded": 1403,
+                "cache": false
+              },
+              {
+                "name": "favicon.ico",
+                "type": "other",
+                "phase": "home",
+                "start": 66,
+                "duration": 0.6000000014901161,
+                "transferred": 0,
+                "encoded": 0,
+                "decoded": 0,
+                "cache": false
+              },
+              {
+                "name": "code/wayfinding.6e1cd213.js",
+                "type": "script",
+                "phase": "route",
+                "start": 2047.1000000014901,
+                "duration": 22,
+                "transferred": 3082,
+                "encoded": 2782,
+                "decoded": 8901,
+                "cache": false
+              },
+              {
+                "name": "data/graph",
+                "type": "data",
+                "phase": "route",
+                "start": 2047.199999999255,
+                "duration": 213.69999999925494,
+                "transferred": 3602,
+                "encoded": 3302,
+                "decoded": 3302,
+                "cache": false
+              }
+            ],
+            "groups": {
+              "home": {
+                "transferred": 7411,
+                "scriptBytes": 4579,
+                "dataBytes": 1703,
+                "scriptNames": [
+                  "code/shell.c43f6203.js"
+                ],
+                "requests": 4,
+                "cacheHits": 0
+              },
+              "search": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              },
+              "route": {
+                "transferred": 6684,
+                "scriptBytes": 3082,
+                "dataBytes": 3602,
+                "scriptNames": [
+                  "code/wayfinding.6e1cd213.js"
+                ],
+                "requests": 2,
+                "cacheHits": 0
+              },
+              "slots": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              }
+            },
+            "preparation": {
+              "windows": {
+                "route": [],
+                "slots": []
+              },
+              "perResource": [
+                {
+                  "name": "guide.css",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/shell.c43f6203.js",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "data/services",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "favicon.ico",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/wayfinding.6e1cd213.js",
+                  "feature": "route",
+                  "trigger": "demand",
+                  "used": true
+                },
+                {
+                  "name": "data/graph",
+                  "feature": "route",
+                  "trigger": "demand",
+                  "used": true
+                }
+              ],
+              "preparedBytes": 0,
+              "demandBytes": 6684,
+              "wasted": [],
+              "extraTransfer": 0
+            },
+            "prepareEvents": [],
+            "blocking": {
+              "home": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "search": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "route": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "slots": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              }
+            },
+            "cls": 0.04027012306301653,
+            "stageShifts": {
+              "home": 0.04027012306301653,
+              "search": 0,
+              "route": 0,
+              "slots": 0
+            },
+            "fcp": 60,
+            "lcp": 72,
+            "navigationBytes": 663,
+            "paints": [
+              {
+                "name": "first-paint",
+                "time": 60
+              },
+              {
+                "name": "first-contentful-paint",
+                "time": 60
+              }
+            ],
+            "rawShifts": [
+              {
+                "name": "",
+                "start": 65.39999999850988,
+                "duration": 0,
+                "value": 0.012404795454545455,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 82.19999999925494,
+                "duration": 0,
+                "value": 0.027865327608471074,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 196.39999999850988,
+                "duration": 0,
+                "value": 0.000012929074121900828,
+                "recent": true
+              },
+              {
+                "name": "",
+                "start": 2285.800000000745,
+                "duration": 0,
+                "value": 0.00023927272727272727,
+                "recent": true
+              }
+            ],
+            "rawTasks": [],
+            "marks": [
+              {
+                "name": "guide-begin",
+                "time": 52.80000000074506
+              },
+              {
+                "name": "guide-ready",
+                "time": 75.5
+              },
+              {
+                "name": "search-begin",
+                "time": 163.89999999850988
+              },
+              {
+                "name": "search-end",
+                "time": 164.19999999925494
+              },
+              {
+                "name": "route-load-begin",
+                "time": 2046.699999999255
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2272.300000000745
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2273.699999999255
+              },
+              {
+                "name": "route-load-end",
+                "time": 2273.699999999255
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2363.699999999255
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2364.300000000745
+              }
+            ]
+          },
+          "observed": {
+            "initial": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "search": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "route": {
+              "status": "reachable",
+              "seconds": 145,
+              "path": [
+                "gate",
+                "lobby",
+                "hall",
+                "lift1",
+                "lift2",
+                "upper",
+                "care"
+              ],
+              "arrivalOpen": true
+            },
+            "slots": null
+          },
+          "views": {
+            "home": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 0,
+              "controls": 0,
+              "textSize": 16
+            },
+            "route": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 651.296875,
+              "controls": 37.375,
+              "textSize": 16
+            }
+          },
+          "requests": [
+            {
+              "path": "/",
+              "status": 200,
+              "length": 363,
+              "elapsed": 1.019042000000013
+            },
+            {
+              "path": "/guide.css",
+              "status": 200,
+              "length": 829,
+              "elapsed": 0.2374170000000504
+            },
+            {
+              "path": "/code/shell.c43f6203.js",
+              "status": 200,
+              "length": 4279,
+              "elapsed": 0.11700000000007549
+            },
+            {
+              "path": "/data/services",
+              "status": 200,
+              "length": 1403,
+              "elapsed": 0.19266700000002857
+            },
+            {
+              "path": "/code/wayfinding.6e1cd213.js",
+              "status": 200,
+              "length": 2782,
+              "elapsed": 0.2819159999999101
+            },
+            {
+              "path": "/data/graph",
+              "status": 200,
+              "length": 3302,
+              "elapsed": 202.6779160000001
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+          "layout": "lazy",
+          "prepare": false,
+          "name": "switch-to-slots",
+          "sample": 1,
+          "browser": "141.0.7390.37",
+          "origin": "http://127.0.0.1:40957",
+          "trace": {
+            "segments": [
+              {
+                "phase": "home",
+                "begin": 0,
+                "end": 70.30000000074506,
+                "duration": 70.30000000074506
+              },
+              {
+                "phase": "search",
+                "begin": 165.5,
+                "end": 165.80000000074506,
+                "duration": 0.30000000074505806
+              },
+              {
+                "phase": "slots",
+                "begin": 800.1000000014901,
+                "end": 938.9000000022352,
+                "duration": 138.80000000074506
+              }
+            ],
+            "resources": [
+              {
+                "name": "guide.css",
+                "type": "style",
+                "phase": "home",
+                "start": 20.300000000745058,
+                "duration": 20.699999999254942,
+                "transferred": 1129,
+                "encoded": 829,
+                "decoded": 2511,
+                "cache": false
+              },
+              {
+                "name": "code/shell.c43f6203.js",
+                "type": "script",
+                "phase": "home",
+                "start": 20.5,
+                "duration": 22.400000002235174,
+                "transferred": 4579,
+                "encoded": 4279,
+                "decoded": 14467,
+                "cache": false
+              },
+              {
+                "name": "data/services",
+                "type": "data",
+                "phase": "home",
+                "start": 48.600000001490116,
+                "duration": 21.099999997764826,
+                "transferred": 1703,
+                "encoded": 1403,
+                "decoded": 1403,
+                "cache": false
+              },
+              {
+                "name": "favicon.ico",
+                "type": "other",
+                "phase": "home",
+                "start": 60.80000000074506,
+                "duration": 0.3999999985098839,
+                "transferred": 0,
+                "encoded": 0,
+                "decoded": 0,
+                "cache": false
+              },
+              {
+                "name": "code/timetable.197488be.js",
+                "type": "script",
+                "phase": "slots",
+                "start": 800.6999999992549,
+                "duration": 27.200000002980232,
+                "transferred": 1920,
+                "encoded": 1620,
+                "decoded": 4733,
+                "cache": false
+              },
+              {
+                "name": "data/windows/care",
+                "type": "data",
+                "phase": "slots",
+                "start": 801.3000000007451,
+                "duration": 135.19999999925494,
+                "transferred": 563,
+                "encoded": 263,
+                "decoded": 263,
+                "cache": false
+              }
+            ],
+            "groups": {
+              "home": {
+                "transferred": 7411,
+                "scriptBytes": 4579,
+                "dataBytes": 1703,
+                "scriptNames": [
+                  "code/shell.c43f6203.js"
+                ],
+                "requests": 4,
+                "cacheHits": 0
+              },
+              "search": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              },
+              "route": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              },
+              "slots": {
+                "transferred": 2483,
+                "scriptBytes": 1920,
+                "dataBytes": 563,
+                "scriptNames": [
+                  "code/timetable.197488be.js"
+                ],
+                "requests": 2,
+                "cacheHits": 0
+              }
+            },
+            "preparation": {
+              "windows": {
+                "route": [],
+                "slots": []
+              },
+              "perResource": [
+                {
+                  "name": "guide.css",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/shell.c43f6203.js",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "data/services",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "favicon.ico",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/timetable.197488be.js",
+                  "feature": "slots",
+                  "trigger": "demand",
+                  "used": true
+                },
+                {
+                  "name": "data/windows/care",
+                  "feature": "slots",
+                  "trigger": "demand",
+                  "used": true
+                }
+              ],
+              "preparedBytes": 0,
+              "demandBytes": 2483,
+              "wasted": [],
+              "extraTransfer": 0
+            },
+            "prepareEvents": [],
+            "blocking": {
+              "home": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "search": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "route": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "slots": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              }
+            },
+            "cls": 0.04027012306301653,
+            "stageShifts": {
+              "home": 0.04027012306301653,
+              "search": 0,
+              "route": 0,
+              "slots": 0
+            },
+            "fcp": 52,
+            "lcp": 68,
+            "navigationBytes": 663,
+            "paints": [
+              {
+                "name": "first-paint",
+                "time": 52
+              },
+              {
+                "name": "first-contentful-paint",
+                "time": 52
+              }
+            ],
+            "rawShifts": [
+              {
+                "name": "",
+                "start": 60.30000000074506,
+                "duration": 0,
+                "value": 0.012404795454545455,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 78.60000000149012,
+                "duration": 0,
+                "value": 0.027865327608471074,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 195.60000000149012,
+                "duration": 0,
+                "value": 0.000012929074121900828,
+                "recent": true
+              },
+              {
+                "name": "",
+                "start": 950.1999999992549,
+                "duration": 0,
+                "value": 0.00023927272727272727,
+                "recent": true
+              }
+            ],
+            "rawTasks": [],
+            "marks": [
+              {
+                "name": "guide-begin",
+                "time": 48.19999999925494
+              },
+              {
+                "name": "guide-ready",
+                "time": 70.30000000074506
+              },
+              {
+                "name": "search-begin",
+                "time": 165.5
+              },
+              {
+                "name": "search-end",
+                "time": 165.80000000074506
+              },
+              {
+                "name": "slots-load-begin",
+                "time": 800.1000000014901
+              },
+              {
+                "name": "slots-update-begin",
+                "time": 938.1999999992549
+              },
+              {
+                "name": "slots-update-end",
+                "time": 938.9000000022352
+              },
+              {
+                "name": "slots-load-end",
+                "time": 938.9000000022352
+              },
+              {
+                "name": "slots-update-begin",
+                "time": 1011.5
+              },
+              {
+                "name": "slots-update-end",
+                "time": 1011.9000000022352
+              }
+            ]
+          },
+          "observed": {
+            "initial": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "search": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "route": null,
+            "slots": {
+              "rows": [
+                {
+                  "id": "care-am",
+                  "available": true,
+                  "disabled": false
+                },
+                {
+                  "id": "care-pm",
+                  "available": true,
+                  "disabled": false
+                }
+              ],
+              "selected": "care-am"
+            }
+          },
+          "views": {
+            "home": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 0,
+              "controls": 0,
+              "textSize": 16
+            },
+            "slots": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 468.40625,
+              "controls": 37.375,
+              "textSize": 16
+            }
+          },
+          "requests": [
+            {
+              "path": "/",
+              "status": 200,
+              "length": 363,
+              "elapsed": 0.16541700000016135
+            },
+            {
+              "path": "/guide.css",
+              "status": 200,
+              "length": 829,
+              "elapsed": 0.09475000000020373
+            },
+            {
+              "path": "/code/shell.c43f6203.js",
+              "status": 200,
+              "length": 4279,
+              "elapsed": 0.05679099999997561
+            },
+            {
+              "path": "/data/services",
+              "status": 200,
+              "length": 1403,
+              "elapsed": 0.12995800000044255
+            },
+            {
+              "path": "/code/timetable.197488be.js",
+              "status": 200,
+              "length": 1620,
+              "elapsed": 0.2849580000001879
+            },
+            {
+              "path": "/data/windows/care",
+              "status": 200,
+              "length": 263,
+              "elapsed": 122.3300419999996
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+          "layout": "lazy",
+          "prepare": false,
+          "name": "weak-read-then-route",
+          "sample": 1,
+          "browser": "141.0.7390.37",
+          "origin": "http://127.0.0.1:40313",
+          "trace": {
+            "segments": [
+              {
+                "phase": "home",
+                "begin": 0,
+                "end": 586.5,
+                "duration": 586.5
+              },
+              {
+                "phase": "search",
+                "begin": 679,
+                "end": 679.5,
+                "duration": 0.5
+              },
+              {
+                "phase": "route",
+                "begin": 2258.39999999851,
+                "end": 2512.800000000745,
+                "duration": 254.40000000223517
+              }
+            ],
+            "resources": [
+              {
+                "name": "guide.css",
+                "type": "style",
+                "phase": "home",
+                "start": 167.59999999776483,
+                "duration": 175.5,
+                "transferred": 1129,
+                "encoded": 829,
+                "decoded": 2511,
+                "cache": false
+              },
+              {
+                "name": "code/shell.c43f6203.js",
+                "type": "script",
+                "phase": "home",
+                "start": 167.89999999850988,
+                "duration": 236.40000000223517,
+                "transferred": 4579,
+                "encoded": 4279,
+                "decoded": 14467,
+                "cache": false
+              },
+              {
+                "name": "data/services",
+                "type": "data",
+                "phase": "home",
+                "start": 408.3999999985099,
+                "duration": 176.40000000223517,
+                "transferred": 1703,
+                "encoded": 1403,
+                "decoded": 1403,
+                "cache": false
+              },
+              {
+                "name": "favicon.ico",
+                "type": "other",
+                "phase": "home",
+                "start": 432,
+                "duration": 0.5999999977648258,
+                "transferred": 0,
+                "encoded": 0,
+                "decoded": 0,
+                "cache": false
+              },
+              {
+                "name": "code/wayfinding.6e1cd213.js",
+                "type": "script",
+                "phase": "route",
+                "start": 2259.199999999255,
+                "duration": 229.19999999925494,
+                "transferred": 3082,
+                "encoded": 2782,
+                "decoded": 8901,
+                "cache": false
+              },
+              {
+                "name": "data/graph",
+                "type": "data",
+                "phase": "route",
+                "start": 2259.89999999851,
+                "duration": 243.69999999925494,
+                "transferred": 3602,
+                "encoded": 3302,
+                "decoded": 3302,
+                "cache": false
+              }
+            ],
+            "groups": {
+              "home": {
+                "transferred": 7411,
+                "scriptBytes": 4579,
+                "dataBytes": 1703,
+                "scriptNames": [
+                  "code/shell.c43f6203.js"
+                ],
+                "requests": 4,
+                "cacheHits": 0
+              },
+              "search": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              },
+              "route": {
+                "transferred": 6684,
+                "scriptBytes": 3082,
+                "dataBytes": 3602,
+                "scriptNames": [
+                  "code/wayfinding.6e1cd213.js"
+                ],
+                "requests": 2,
+                "cacheHits": 0
+              },
+              "slots": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              }
+            },
+            "preparation": {
+              "windows": {
+                "route": [],
+                "slots": []
+              },
+              "perResource": [
+                {
+                  "name": "guide.css",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/shell.c43f6203.js",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "data/services",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "favicon.ico",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/wayfinding.6e1cd213.js",
+                  "feature": "route",
+                  "trigger": "demand",
+                  "used": true
+                },
+                {
+                  "name": "data/graph",
+                  "feature": "route",
+                  "trigger": "demand",
+                  "used": true
+                }
+              ],
+              "preparedBytes": 0,
+              "demandBytes": 6684,
+              "wasted": [],
+              "extraTransfer": 0
+            },
+            "prepareEvents": [],
+            "blocking": {
+              "home": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "search": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "route": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "slots": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              }
+            },
+            "cls": 0.04027012306301653,
+            "stageShifts": {
+              "home": 0.04027012306301653,
+              "search": 0,
+              "route": 0,
+              "slots": 0
+            },
+            "fcp": 364,
+            "lcp": 608,
+            "navigationBytes": 663,
+            "paints": [
+              {
+                "name": "first-paint",
+                "time": 364
+              },
+              {
+                "name": "first-contentful-paint",
+                "time": 364
+              }
+            ],
+            "rawShifts": [
+              {
+                "name": "",
+                "start": 422.0999999977648,
+                "duration": 0,
+                "value": 0.012404795454545455,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 596,
+                "duration": 0,
+                "value": 0.027865327608471074,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 708.8000000007451,
+                "duration": 0,
+                "value": 0.000012929074121900828,
+                "recent": true
+              },
+              {
+                "name": "",
+                "start": 2522.5,
+                "duration": 0,
+                "value": 0.00023927272727272727,
+                "recent": true
+              }
+            ],
+            "rawTasks": [],
+            "marks": [
+              {
+                "name": "guide-begin",
+                "time": 407.5999999977648
+              },
+              {
+                "name": "guide-ready",
+                "time": 586.5
+              },
+              {
+                "name": "search-begin",
+                "time": 679
+              },
+              {
+                "name": "search-end",
+                "time": 679.5
+              },
+              {
+                "name": "route-load-begin",
+                "time": 2258.39999999851
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2511.699999999255
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2512.800000000745
+              },
+              {
+                "name": "route-load-end",
+                "time": 2512.800000000745
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2590.5
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2590.800000000745
+              }
+            ]
+          },
+          "observed": {
+            "initial": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "search": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "route": {
+              "status": "reachable",
+              "seconds": 145,
+              "path": [
+                "gate",
+                "lobby",
+                "hall",
+                "lift1",
+                "lift2",
+                "upper",
+                "care"
+              ],
+              "arrivalOpen": true
+            },
+            "slots": null
+          },
+          "views": {
+            "home": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 0,
+              "controls": 0,
+              "textSize": 16
+            },
+            "route": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 651.296875,
+              "controls": 37.375,
+              "textSize": 16
+            }
+          },
+          "requests": [
+            {
+              "path": "/",
+              "status": 200,
+              "length": 363,
+              "elapsed": 0.10795800000050804
+            },
+            {
+              "path": "/guide.css",
+              "status": 200,
+              "length": 829,
+              "elapsed": 0.09783299999980954
+            },
+            {
+              "path": "/code/shell.c43f6203.js",
+              "status": 200,
+              "length": 4279,
+              "elapsed": 0.05108299999938026
+            },
+            {
+              "path": "/data/services",
+              "status": 200,
+              "length": 1403,
+              "elapsed": 0.11816600000020117
+            },
+            {
+              "path": "/code/wayfinding.6e1cd213.js",
+              "status": 200,
+              "length": 2782,
+              "elapsed": 0.22591600000123435
+            },
+            {
+              "path": "/data/graph",
+              "status": 200,
+              "length": 3302,
+              "elapsed": 151.24662499999977
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "manifest": {
+        "schema": 1,
+        "layout": "lazy",
+        "entrance": "code/shell.c43f6203.js",
+        "assets": {
+          "code/shell.c43f6203.js": {
+            "kind": "script",
+            "bytes": 14467,
+            "gzip": 5218,
+            "brotli": 4279,
+            "hash": "59a1c21680ca7f9720f4d33ffd095b8818a3b5eb06ca7c93d7aac05ad00bc410",
+            "imports": [],
+            "dynamic": [
+              "code/wayfinding.6e1cd213.js",
+              "code/timetable.197488be.js"
+            ],
+            "sources": [
+              "domain/community.js",
+              "web/dom.js",
+              "web/prepare.js",
+              "web/shell.js"
+            ]
+          },
+          "code/timetable.197488be.js": {
+            "kind": "script",
+            "bytes": 4733,
+            "gzip": 1976,
+            "brotli": 1620,
+            "hash": "f425b1ae73a9b07b51f664c5ebf912128c6411f30f48db6615bbd17e7d398c5e",
+            "imports": [
+              "code/shell.c43f6203.js"
+            ],
+            "dynamic": [],
+            "sources": [
+              "domain/appointments.js",
+              "web/features/timetable.js"
+            ]
+          },
+          "code/wayfinding.6e1cd213.js": {
+            "kind": "script",
+            "bytes": 8901,
+            "gzip": 3236,
+            "brotli": 2782,
+            "hash": "753dfe1dc368c478d9ed0c87508405a8ca88f03972533eeb9bc932d182159776",
+            "imports": [
+              "code/shell.c43f6203.js"
+            ],
+            "dynamic": [],
+            "sources": [
+              "domain/journey.js",
+              "web/features/wayfinding.js"
+            ]
+          },
+          "index.html": {
+            "kind": "html",
+            "bytes": 872,
+            "gzip": 594,
+            "brotli": 363,
+            "hash": "550e75c6dfe096377c0ecebed2f42a459a07c727ad8bc9ffd7ac821a39175e25",
+            "imports": [],
+            "dynamic": [],
+            "sources": []
+          },
+          "guide.css": {
+            "kind": "style",
+            "bytes": 2511,
+            "gzip": 1016,
+            "brotli": 829,
+            "hash": "8d659944a4ea5392ba6f55e1bac2379bef8b1887c5e62d48f688affb12944ec3",
+            "imports": [],
+            "dynamic": [],
+            "sources": []
+          }
+        },
+        "features": {
+          "slots": "code/timetable.197488be.js",
+          "route": "code/wayfinding.6e1cd213.js"
+        },
+        "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2"
+      },
+      "samples": [
+        {
+          "schema": 1,
+          "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+          "layout": "lazy",
+          "prepare": true,
+          "name": "read-then-route",
+          "sample": 1,
+          "browser": "141.0.7390.37",
+          "origin": "http://127.0.0.1:46429",
+          "trace": {
+            "segments": [
+              {
+                "phase": "home",
+                "begin": 0,
+                "end": 77.89999999850988,
+                "duration": 77.89999999850988
+              },
+              {
+                "phase": "search",
+                "begin": 175,
+                "end": 175.29999999701977,
+                "duration": 0.29999999701976776
+              },
+              {
+                "phase": "route",
+                "begin": 2082.699999999255,
+                "end": 2094.599999997765,
+                "duration": 11.899999998509884
+              }
+            ],
+            "resources": [
+              {
+                "name": "guide.css",
+                "type": "style",
+                "phase": "home",
+                "start": 20.399999998509884,
+                "duration": 27.800000000745058,
+                "transferred": 1129,
+                "encoded": 829,
+                "decoded": 2511,
+                "cache": false
+              },
+              {
+                "name": "code/shell.c43f6203.js",
+                "type": "script",
+                "phase": "home",
+                "start": 20.5,
+                "duration": 30.899999998509884,
+                "transferred": 4579,
+                "encoded": 4279,
+                "decoded": 14467,
+                "cache": false
+              },
+              {
+                "name": "data/services",
+                "type": "data",
+                "phase": "home",
+                "start": 55.5,
+                "duration": 21.899999998509884,
+                "transferred": 1703,
+                "encoded": 1403,
+                "decoded": 1403,
+                "cache": false
+              },
+              {
+                "name": "favicon.ico",
+                "type": "other",
+                "phase": "home",
+                "start": 68.29999999701977,
+                "duration": 0.5,
+                "transferred": 0,
+                "encoded": 0,
+                "decoded": 0,
+                "cache": false
+              },
+              {
+                "name": "code/wayfinding.6e1cd213.js",
+                "type": "script",
+                "phase": "search",
+                "start": 510.29999999701977,
+                "duration": 30.300000000745058,
+                "transferred": 3082,
+                "encoded": 2782,
+                "decoded": 8901,
+                "cache": false
+              },
+              {
+                "name": "data/graph",
+                "type": "data",
+                "phase": "search",
+                "start": 510.69999999925494,
+                "duration": 210.69999999925494,
+                "transferred": 3602,
+                "encoded": 3302,
+                "decoded": 3302,
+                "cache": false
+              }
+            ],
+            "groups": {
+              "home": {
+                "transferred": 7411,
+                "scriptBytes": 4579,
+                "dataBytes": 1703,
+                "scriptNames": [
+                  "code/shell.c43f6203.js"
+                ],
+                "requests": 4,
+                "cacheHits": 0
+              },
+              "search": {
+                "transferred": 6684,
+                "scriptBytes": 3082,
+                "dataBytes": 3602,
+                "scriptNames": [
+                  "code/wayfinding.6e1cd213.js"
+                ],
+                "requests": 2,
+                "cacheHits": 0
+              },
+              "route": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              },
+              "slots": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              }
+            },
+            "preparation": {
+              "windows": {
+                "route": [
+                  {
+                    "begin": 510.0999999977648,
+                    "end": 722.2999999970198,
+                    "cancelled": false
+                  }
+                ],
+                "slots": []
+              },
+              "perResource": [
+                {
+                  "name": "guide.css",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/shell.c43f6203.js",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "data/services",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "favicon.ico",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/wayfinding.6e1cd213.js",
+                  "feature": "route",
+                  "trigger": "prepare",
+                  "used": true
+                },
+                {
+                  "name": "data/graph",
+                  "feature": "route",
+                  "trigger": "prepare",
+                  "used": true
+                }
+              ],
+              "preparedBytes": 6684,
+              "demandBytes": 0,
+              "wasted": [],
+              "extraTransfer": 0
+            },
+            "prepareEvents": [
+              {
+                "type": "prepare-begin",
+                "feature": "route",
+                "t": 510.0999999977648
+              },
+              {
+                "type": "prepare-end",
+                "feature": "route",
+                "t": 722.2999999970198
+              }
+            ],
+            "blocking": {
+              "home": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "search": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "route": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "slots": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              }
+            },
+            "cls": 0.04027012306301653,
+            "stageShifts": {
+              "home": 0.04027012306301653,
+              "search": 0,
+              "route": 0,
+              "slots": 0
+            },
+            "fcp": 60,
+            "lcp": 76,
+            "navigationBytes": 663,
+            "paints": [
+              {
+                "name": "first-paint",
+                "time": 60
+              },
+              {
+                "name": "first-contentful-paint",
+                "time": 60
+              }
+            ],
+            "rawShifts": [
+              {
+                "name": "",
+                "start": 63.599999997764826,
+                "duration": 0,
+                "value": 0.012404795454545455,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 93.59999999776483,
+                "duration": 0,
+                "value": 0.027865327608471074,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 210.59999999776483,
+                "duration": 0,
+                "value": 0.000012929074121900828,
+                "recent": true
+              },
+              {
+                "name": "",
+                "start": 2105.7999999970198,
+                "duration": 0,
+                "value": 0.00023935950413223143,
+                "recent": true
+              }
+            ],
+            "rawTasks": [],
+            "marks": [
+              {
+                "name": "guide-begin",
+                "time": 55.099999997764826
+              },
+              {
+                "name": "guide-ready",
+                "time": 77.89999999850988
+              },
+              {
+                "name": "search-begin",
+                "time": 175
+              },
+              {
+                "name": "search-end",
+                "time": 175.29999999701977
+              },
+              {
+                "name": "route-load-begin",
+                "time": 2082.699999999255
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2093
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2094.5
+              },
+              {
+                "name": "route-load-end",
+                "time": 2094.599999997765
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2180.39999999851
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2180.89999999851
+              }
+            ]
+          },
+          "observed": {
+            "initial": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "search": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "route": {
+              "status": "reachable",
+              "seconds": 145,
+              "path": [
+                "gate",
+                "lobby",
+                "hall",
+                "lift1",
+                "lift2",
+                "upper",
+                "care"
+              ],
+              "arrivalOpen": true
+            },
+            "slots": null
+          },
+          "views": {
+            "home": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 0,
+              "controls": 0,
+              "textSize": 16
+            },
+            "route": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 651.296875,
+              "controls": 37.375,
+              "textSize": 16
+            }
+          },
+          "requests": [
+            {
+              "path": "/",
+              "status": 200,
+              "length": 363,
+              "elapsed": 0.16091700000015408
+            },
+            {
+              "path": "/guide.css",
+              "status": 200,
+              "length": 829,
+              "elapsed": 0.10162499999978536
+            },
+            {
+              "path": "/code/shell.c43f6203.js",
+              "status": 200,
+              "length": 4279,
+              "elapsed": 0.28045799999972587
+            },
+            {
+              "path": "/data/services",
+              "status": 200,
+              "length": 1403,
+              "elapsed": 0.24420899999995527
+            },
+            {
+              "path": "/code/wayfinding.6e1cd213.js",
+              "status": 200,
+              "length": 2782,
+              "elapsed": 0.21495899999990797
+            },
+            {
+              "path": "/data/graph",
+              "status": 200,
+              "length": 3302,
+              "elapsed": 201.04416700000002
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+          "layout": "lazy",
+          "prepare": true,
+          "name": "switch-to-slots",
+          "sample": 1,
+          "browser": "141.0.7390.37",
+          "origin": "http://127.0.0.1:46205",
+          "trace": {
+            "segments": [
+              {
+                "phase": "home",
+                "begin": 0,
+                "end": 73.5,
+                "duration": 73.5
+              },
+              {
+                "phase": "search",
+                "begin": 178.5,
+                "end": 178.80000000074506,
+                "duration": 0.30000000074505806
+              },
+              {
+                "phase": "slots",
+                "begin": 563.5,
+                "end": 706.4000000022352,
+                "duration": 142.90000000223517
+              }
+            ],
+            "resources": [
+              {
+                "name": "guide.css",
+                "type": "style",
+                "phase": "home",
+                "start": 20.200000002980232,
+                "duration": 23.5,
+                "transferred": 1129,
+                "encoded": 829,
+                "decoded": 2511,
+                "cache": false
+              },
+              {
+                "name": "code/shell.c43f6203.js",
+                "type": "script",
+                "phase": "home",
+                "start": 20.400000002235174,
+                "duration": 24.699999999254942,
+                "transferred": 4579,
+                "encoded": 4279,
+                "decoded": 14467,
+                "cache": false
+              },
+              {
+                "name": "data/services",
+                "type": "data",
+                "phase": "home",
+                "start": 52.100000001490116,
+                "duration": 20.699999999254942,
+                "transferred": 1703,
+                "encoded": 1403,
+                "decoded": 1403,
+                "cache": false
+              },
+              {
+                "name": "favicon.ico",
+                "type": "other",
+                "phase": "home",
+                "start": 65.10000000149012,
+                "duration": 0.8000000007450581,
+                "transferred": 0,
+                "encoded": 0,
+                "decoded": 0,
+                "cache": false
+              },
+              {
+                "name": "code/wayfinding.6e1cd213.js",
+                "type": "script",
+                "phase": "search",
+                "start": 512.9000000022352,
+                "duration": 31.399999998509884,
+                "transferred": 3082,
+                "encoded": 2782,
+                "decoded": 8901,
+                "cache": false
+              },
+              {
+                "name": "data/graph",
+                "type": "data",
+                "phase": "search",
+                "start": 513.9000000022352,
+                "duration": 59.19999999925494,
+                "transferred": 0,
+                "encoded": 0,
+                "decoded": 0,
+                "cache": false
+              },
+              {
+                "name": "code/timetable.197488be.js",
+                "type": "script",
+                "phase": "slots",
+                "start": 564.1000000014901,
+                "duration": 29.5,
+                "transferred": 1920,
+                "encoded": 1620,
+                "decoded": 4733,
+                "cache": false
+              },
+              {
+                "name": "data/windows/care",
+                "type": "data",
+                "phase": "slots",
+                "start": 564.4000000022352,
+                "duration": 139.5,
+                "transferred": 563,
+                "encoded": 263,
+                "decoded": 263,
+                "cache": false
+              }
+            ],
+            "groups": {
+              "home": {
+                "transferred": 7411,
+                "scriptBytes": 4579,
+                "dataBytes": 1703,
+                "scriptNames": [
+                  "code/shell.c43f6203.js"
+                ],
+                "requests": 4,
+                "cacheHits": 0
+              },
+              "search": {
+                "transferred": 3082,
+                "scriptBytes": 3082,
+                "dataBytes": 0,
+                "scriptNames": [
+                  "code/wayfinding.6e1cd213.js"
+                ],
+                "requests": 2,
+                "cacheHits": 0
+              },
+              "route": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              },
+              "slots": {
+                "transferred": 2483,
+                "scriptBytes": 1920,
+                "dataBytes": 563,
+                "scriptNames": [
+                  "code/timetable.197488be.js"
+                ],
+                "requests": 2,
+                "cacheHits": 0
+              }
+            },
+            "preparation": {
+              "windows": {
+                "route": [
+                  {
+                    "begin": 512.1000000014901,
+                    "end": 562,
+                    "cancelled": true
+                  }
+                ],
+                "slots": []
+              },
+              "perResource": [
+                {
+                  "name": "guide.css",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/shell.c43f6203.js",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "data/services",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "favicon.ico",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/wayfinding.6e1cd213.js",
+                  "feature": "route",
+                  "trigger": "prepare",
+                  "used": false
+                },
+                {
+                  "name": "data/graph",
+                  "feature": "route",
+                  "trigger": "prepare",
+                  "used": false
+                },
+                {
+                  "name": "code/timetable.197488be.js",
+                  "feature": "slots",
+                  "trigger": "demand",
+                  "used": true
+                },
+                {
+                  "name": "data/windows/care",
+                  "feature": "slots",
+                  "trigger": "demand",
+                  "used": true
+                }
+              ],
+              "preparedBytes": 3082,
+              "demandBytes": 2483,
+              "wasted": [
+                "code/wayfinding.6e1cd213.js",
+                "data/graph"
+              ],
+              "extraTransfer": 3082
+            },
+            "prepareEvents": [
+              {
+                "type": "prepare-begin",
+                "feature": "route",
+                "t": 512.1000000014901
+              },
+              {
+                "type": "prepare-cancel",
+                "feature": "route",
+                "t": 562
+              }
+            ],
+            "blocking": {
+              "home": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "search": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "route": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "slots": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              }
+            },
+            "cls": 0.04027012306301653,
+            "stageShifts": {
+              "home": 0.04027012306301653,
+              "search": 0,
+              "route": 0,
+              "slots": 0
+            },
+            "fcp": 56,
+            "lcp": 100,
+            "navigationBytes": 663,
+            "paints": [
+              {
+                "name": "first-paint",
+                "time": 56
+              },
+              {
+                "name": "first-contentful-paint",
+                "time": 56
+              }
+            ],
+            "rawShifts": [
+              {
+                "name": "",
+                "start": 59.900000002235174,
+                "duration": 0,
+                "value": 0.012404795454545455,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 93.80000000074506,
+                "duration": 0,
+                "value": 0.027865327608471074,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 211,
+                "duration": 0,
+                "value": 0.000012929074121900828,
+                "recent": true
+              },
+              {
+                "name": "",
+                "start": 714.8000000007451,
+                "duration": 0,
+                "value": 0.00023927272727272727,
+                "recent": true
+              }
+            ],
+            "rawTasks": [],
+            "marks": [
+              {
+                "name": "guide-begin",
+                "time": 51.30000000074506
+              },
+              {
+                "name": "guide-ready",
+                "time": 73.5
+              },
+              {
+                "name": "search-begin",
+                "time": 178.5
+              },
+              {
+                "name": "search-end",
+                "time": 178.80000000074506
+              },
+              {
+                "name": "slots-load-begin",
+                "time": 563.5
+              },
+              {
+                "name": "slots-update-begin",
+                "time": 705.7000000029802
+              },
+              {
+                "name": "slots-update-end",
+                "time": 706.4000000022352
+              },
+              {
+                "name": "slots-load-end",
+                "time": 706.4000000022352
+              },
+              {
+                "name": "slots-update-begin",
+                "time": 798.6000000014901
+              },
+              {
+                "name": "slots-update-end",
+                "time": 798.9000000022352
+              }
+            ]
+          },
+          "observed": {
+            "initial": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "search": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "route": null,
+            "slots": {
+              "rows": [
+                {
+                  "id": "care-am",
+                  "available": true,
+                  "disabled": false
+                },
+                {
+                  "id": "care-pm",
+                  "available": true,
+                  "disabled": false
+                }
+              ],
+              "selected": "care-am"
+            }
+          },
+          "views": {
+            "home": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 0,
+              "controls": 0,
+              "textSize": 16
+            },
+            "slots": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 468.40625,
+              "controls": 37.375,
+              "textSize": 16
+            }
+          },
+          "requests": [
+            {
+              "path": "/",
+              "status": 200,
+              "length": 363,
+              "elapsed": 0.09750000000076398
+            },
+            {
+              "path": "/guide.css",
+              "status": 200,
+              "length": 829,
+              "elapsed": 0.09712499999932334
+            },
+            {
+              "path": "/code/shell.c43f6203.js",
+              "status": 200,
+              "length": 4279,
+              "elapsed": 0.056916999999884865
+            },
+            {
+              "path": "/data/services",
+              "status": 200,
+              "length": 1403,
+              "elapsed": 0.12908299999980954
+            },
+            {
+              "path": "/code/wayfinding.6e1cd213.js",
+              "status": 200,
+              "length": 2782,
+              "elapsed": 0.41662499999983993
+            },
+            {
+              "path": "/data/graph",
+              "status": "aborted",
+              "length": null,
+              "elapsed": 55.43929200000002
+            },
+            {
+              "path": "/code/timetable.197488be.js",
+              "status": 200,
+              "length": 1620,
+              "elapsed": 0.30408299999999144
+            },
+            {
+              "path": "/data/windows/care",
+              "status": 200,
+              "length": 263,
+              "elapsed": 125.40587499999947
+            }
+          ]
+        },
+        {
+          "schema": 1,
+          "identity": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+          "layout": "lazy",
+          "prepare": true,
+          "name": "weak-read-then-route",
+          "sample": 1,
+          "browser": "141.0.7390.37",
+          "origin": "http://127.0.0.1:41677",
+          "trace": {
+            "segments": [
+              {
+                "phase": "home",
+                "begin": 0,
+                "end": 570.3999999985099,
+                "duration": 570.3999999985099
+              },
+              {
+                "phase": "search",
+                "begin": 657.3999999985099,
+                "end": 657.7999999970198,
+                "duration": 0.3999999985098839
+              },
+              {
+                "phase": "route",
+                "begin": 2241.699999999255,
+                "end": 2486.199999999255,
+                "duration": 244.5
+              }
+            ],
+            "resources": [
+              {
+                "name": "guide.css",
+                "type": "style",
+                "phase": "home",
+                "start": 166.39999999850988,
+                "duration": 163.69999999925494,
+                "transferred": 1129,
+                "encoded": 829,
+                "decoded": 2511,
+                "cache": false
+              },
+              {
+                "name": "code/shell.c43f6203.js",
+                "type": "script",
+                "phase": "home",
+                "start": 166.89999999850988,
+                "duration": 221.19999999925494,
+                "transferred": 4579,
+                "encoded": 4279,
+                "decoded": 14467,
+                "cache": false
+              },
+              {
+                "name": "data/services",
+                "type": "data",
+                "phase": "home",
+                "start": 392,
+                "duration": 177.19999999925494,
+                "transferred": 1703,
+                "encoded": 1403,
+                "decoded": 1403,
+                "cache": false
+              },
+              {
+                "name": "favicon.ico",
+                "type": "other",
+                "phase": "home",
+                "start": 415.5,
+                "duration": 0.5,
+                "transferred": 0,
+                "encoded": 0,
+                "decoded": 0,
+                "cache": false
+              },
+              {
+                "name": "code/wayfinding.6e1cd213.js",
+                "type": "script",
+                "phase": "route",
+                "start": 2242.199999999255,
+                "duration": 216,
+                "transferred": 3082,
+                "encoded": 2782,
+                "decoded": 8901,
+                "cache": false
+              },
+              {
+                "name": "data/graph",
+                "type": "data",
+                "phase": "route",
+                "start": 2242.5,
+                "duration": 233.89999999850988,
+                "transferred": 3602,
+                "encoded": 3302,
+                "decoded": 3302,
+                "cache": false
+              }
+            ],
+            "groups": {
+              "home": {
+                "transferred": 7411,
+                "scriptBytes": 4579,
+                "dataBytes": 1703,
+                "scriptNames": [
+                  "code/shell.c43f6203.js"
+                ],
+                "requests": 4,
+                "cacheHits": 0
+              },
+              "search": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              },
+              "route": {
+                "transferred": 6684,
+                "scriptBytes": 3082,
+                "dataBytes": 3602,
+                "scriptNames": [
+                  "code/wayfinding.6e1cd213.js"
+                ],
+                "requests": 2,
+                "cacheHits": 0
+              },
+              "slots": {
+                "transferred": 0,
+                "scriptBytes": 0,
+                "dataBytes": 0,
+                "scriptNames": [],
+                "requests": 0,
+                "cacheHits": 0
+              }
+            },
+            "preparation": {
+              "windows": {
+                "route": [],
+                "slots": []
+              },
+              "perResource": [
+                {
+                  "name": "guide.css",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/shell.c43f6203.js",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "data/services",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "favicon.ico",
+                  "feature": null,
+                  "trigger": "initial",
+                  "used": null
+                },
+                {
+                  "name": "code/wayfinding.6e1cd213.js",
+                  "feature": "route",
+                  "trigger": "demand",
+                  "used": true
+                },
+                {
+                  "name": "data/graph",
+                  "feature": "route",
+                  "trigger": "demand",
+                  "used": true
+                }
+              ],
+              "preparedBytes": 0,
+              "demandBytes": 6684,
+              "wasted": [],
+              "extraTransfer": 0
+            },
+            "prepareEvents": [],
+            "blocking": {
+              "home": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "search": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "route": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              },
+              "slots": {
+                "tasks": 0,
+                "blocking": 0,
+                "max": 0
+              }
+            },
+            "cls": 0.04027012306301653,
+            "stageShifts": {
+              "home": 0.04027012306301653,
+              "search": 0,
+              "route": 0,
+              "slots": 0
+            },
+            "fcp": 348,
+            "lcp": 592,
+            "navigationBytes": 663,
+            "paints": [
+              {
+                "name": "first-paint",
+                "time": 348
+              },
+              {
+                "name": "first-contentful-paint",
+                "time": 348
+              }
+            ],
+            "rawShifts": [
+              {
+                "name": "",
+                "start": 405.8999999985099,
+                "duration": 0,
+                "value": 0.012404795454545455,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 578.1999999992549,
+                "duration": 0,
+                "value": 0.027865327608471074,
+                "recent": false
+              },
+              {
+                "name": "",
+                "start": 692.0999999977648,
+                "duration": 0,
+                "value": 0.000012929074121900828,
+                "recent": true
+              },
+              {
+                "name": "",
+                "start": 2495.89999999851,
+                "duration": 0,
+                "value": 0.00023927272727272727,
+                "recent": true
+              }
+            ],
+            "rawTasks": [],
+            "marks": [
+              {
+                "name": "guide-begin",
+                "time": 391.19999999925494
+              },
+              {
+                "name": "guide-ready",
+                "time": 570.3999999985099
+              },
+              {
+                "name": "search-begin",
+                "time": 657.3999999985099
+              },
+              {
+                "name": "search-end",
+                "time": 657.7999999970198
+              },
+              {
+                "name": "route-load-begin",
+                "time": 2241.699999999255
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2485
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2486.099999997765
+              },
+              {
+                "name": "route-load-end",
+                "time": 2486.199999999255
+              },
+              {
+                "name": "route-calc-begin",
+                "time": 2556.2999999970198
+              },
+              {
+                "name": "route-calc-end",
+                "time": 2556.89999999851
+              }
+            ]
+          },
+          "observed": {
+            "initial": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "search": {
+              "ids": [
+                "canteen",
+                "care",
+                "help",
+                "garden",
+                "exercise",
+                "parking",
+                "terrace"
+              ],
+              "total": 7
+            },
+            "route": {
+              "status": "reachable",
+              "seconds": 145,
+              "path": [
+                "gate",
+                "lobby",
+                "hall",
+                "lift1",
+                "lift2",
+                "upper",
+                "care"
+              ],
+              "arrivalOpen": true
+            },
+            "slots": null
+          },
+          "views": {
+            "home": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 0,
+              "controls": 0,
+              "textSize": 16
+            },
+            "route": {
+              "width": 1100,
+              "height": 800,
+              "scrollWidth": 1100,
+              "visibleCards": 7,
+              "panelHeight": 651.296875,
+              "controls": 37.375,
+              "textSize": 16
+            }
+          },
+          "requests": [
+            {
+              "path": "/",
+              "status": 200,
+              "length": 363,
+              "elapsed": 0.16599999999925785
+            },
+            {
+              "path": "/guide.css",
+              "status": 200,
+              "length": 829,
+              "elapsed": 0.10470799999893643
+            },
+            {
+              "path": "/code/shell.c43f6203.js",
+              "status": 200,
+              "length": 4279,
+              "elapsed": 0.06045799999992596
+            },
+            {
+              "path": "/data/services",
+              "status": 200,
+              "length": 1403,
+              "elapsed": 0.12137499999880674
+            },
+            {
+              "path": "/code/wayfinding.6e1cd213.js",
+              "status": 200,
+              "length": 2782,
+              "elapsed": 0.15583300000071176
+            },
+            {
+              "path": "/data/graph",
+              "status": 200,
+              "length": 3302,
+              "elapsed": 152.52058299999953
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "comparison": {
+    "baseline": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+    "candidate": "b6edcd41cb623d0dc6e5d3420d884eb613618171961874bc2894524b2dafa9d2",
+    "initialGzipDelta": 0,
+    "allGzipDelta": 0,
+    "scenarios": [
+      {
+        "name": "read-then-route",
+        "deltas": {
+          "homeMs": 2.399999998509884,
+          "searchMs": -3.725290298461914e-9,
+          "routeMs": -215.10000000149012,
+          "homeTransfer": 0,
+          "blockingMs": 0,
+          "cls": 0,
+          "extraTransfer": 0
+        }
+      },
+      {
+        "name": "switch-to-slots",
+        "deltas": {
+          "homeMs": 3.199999999254942,
+          "searchMs": 0,
+          "slotsMs": 4.100000001490116,
+          "homeTransfer": 0,
+          "blockingMs": 0,
+          "cls": 0,
+          "extraTransfer": 3082
+        }
+      },
+      {
+        "name": "weak-read-then-route",
+        "deltas": {
+          "homeMs": -16.100000001490116,
+          "searchMs": -0.10000000149011612,
+          "routeMs": -9.900000002235174,
+          "homeTransfer": 0,
+          "blockingMs": 0,
+          "cls": 0,
+          "extraTransfer": 0
+        }
+      }
+    ]
+  },
+  "passed": true
+}

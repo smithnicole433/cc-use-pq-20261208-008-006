@@ -146,7 +146,7 @@ test('slow route and slot response affects independent stages and preserves corr
   const spec=scenario({name:'slow',actions:['route','slots'],service:'care',graphDelay:160,windowsDelay:130});
   const browser=await startChromium();
   try {
-    const result=await examinePage(browser,root,spec,1);
+    const result=await examinePage(browser,{directory:root,prepare:true},spec,1);
     assert.equal(result.identity,manifest.identity);
     assert.equal(result.observed.route.status,'reachable');
     assert.equal(result.observed.slots.selected,'care-am');
