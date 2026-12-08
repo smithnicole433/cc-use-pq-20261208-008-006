@@ -1,0 +1,34 @@
+* {box-sizing:border-box}
+body {font-family:system-ui,sans-serif;margin:0;background:#f2f6f4;color:#1f3830;font-size:16px}
+.masthead {background:#215c4e;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1.5rem max(4vw,1rem);gap:1rem}
+h1,h2,h3,p {margin:.4em 0}
+h1 {font-size:1.7rem}
+main {width:min(94%,1120px);margin:1rem auto}
+.notice {background:#e1eae6;border:1px solid #b9c9c2;padding:.75rem;border-radius:.3rem}
+#filters,.inline-form {display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;background:white;padding:1rem;border-radius:.4rem}
+label {display:grid;gap:.25rem;min-width:100px;font-size:.9rem}
+input,select,button {font:inherit;border:1px solid #819c90;background:white;padding:.45rem .55rem;border-radius:.3rem}
+button {cursor:pointer;color:#154e40;font-weight:600}
+button:disabled {opacity:.45;cursor:default}
+#search {background:#215c4e;color:white}
+.summary {display:flex;align-items:center;justify-content:space-between;padding:.8rem 0}
+#facility-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.7rem}
+.facility {display:grid;gap:.3rem;align-content:start;background:white;border:1px solid #d3e0d9;padding:.9rem;border-radius:.45rem}
+.facility h2 {font-size:1.15rem}
+.category,.badge {font-size:.83rem;color:#53685e}
+.badge.open {color:#196340;font-weight:700}
+.details {margin:1rem 0;min-height:50px;border-top:1px solid #b9c9c2;padding:.8rem 0}
+#view-controls {display:flex;gap:.4rem;flex-wrap:wrap}
+.feature {background:white;padding:1rem;margin-top:.65rem;border-radius:.5rem}
+.floor-map {position:relative;height:280px;background:#e8f2eb;border:1px solid #a9c0b4;border-radius:8px}
+.floor-title {position:absolute;top:.5rem;left:.5rem}
+.pin {position:absolute;transform:translate(-50%,-50%);background:white;padding:.2rem .3rem;font-size:.7rem;border-radius:.3rem;border:1px solid #b4c4bc;white-space:nowrap}
+.pin.active {background:#235f50;color:white;border-color:#235f50}
+.map-stack {display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:.6rem}
+.directions {padding-left:1.4rem}
+.directions li {margin:.45rem 0}
+.slot {display:flex;align-items:center;justify-content:space-between;padding:.6rem;border-top:1px solid #d3e0d9;gap:.5rem}
+.slot p {font-size:.85rem}
+.slot button[aria-pressed=true] {background:#d7f1de}
+.loading {min-height:3rem}
+@media(max-width:600px){.masthead{align-items:start;flex-direction:column;} #filters label{flex:1 0 40%}.floor-map{height:270px}.facility{min-height:180px}}

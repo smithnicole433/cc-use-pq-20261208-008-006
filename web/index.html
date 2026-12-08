@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兴安便民导览 · 合成示例</title>
+<link rel="stylesheet" href="/guide.css">
+</head>
+<body>
+<header class="masthead"><div><h1>便民服务导览</h1><p>查询服务时间与无障碍路线</p></div><p id="status" role="status">正在加载…</p></header>
+<main>
+<p class="notice">以下为本地演示设施及服务时段。</p>
+<form id="filters"></form>
+<div class="summary"><h2>附近服务</h2><span id="facility-count"></span></div>
+<section id="facility-list" aria-label="服务列表"></section>
+<section class="details"><h2 id="selected-title"></h2><div id="view-controls"></div><div id="feature-panel" hidden></div></section>
+</main>
+<script type="module" src="{{SCRIPT}}"></script>
+</body>
+</html>

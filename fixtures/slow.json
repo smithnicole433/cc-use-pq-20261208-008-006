@@ -1,0 +1,17 @@
+{
+  "scenarios": [
+    {
+      "name": "small-care",
+      "service": "care",
+      "actions": ["route", "slots"],
+      "width": 390,
+      "height": 844,
+      "textScale": 1.4,
+      "cpu": 3,
+      "latency": 70,
+      "throughput": 3000,
+      "graphDelay": 120,
+      "windowsDelay": 160
+    }
+  ]
+}

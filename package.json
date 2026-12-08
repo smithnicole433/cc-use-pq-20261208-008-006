@@ -1,0 +1,16 @@
+{
+  "name": "community-access-guide",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": "22.23.4"},
+  "scripts": {
+    "build": "node cli.js compile",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "acceptance": "node cli.js examine"
+  },
+  "dependencies": {
+    "playwright-core": "1.56.0",
+    "rollup": "3.29.5"
+  }
+}
